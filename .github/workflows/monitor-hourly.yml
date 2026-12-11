@@ -1,0 +1,59 @@
+name: Shop-Monitor stündlich (Erreichbarkeit + Kaufprozess)
+
+on:
+  schedule:
+    - cron: "17 * * * *"      # jede Stunde zur Minute 17 (UTC)
+  workflow_dispatch:
+    inputs:
+      shop:
+        description: "Welcher Shop?"
+        type: choice
+        options: [beide, tretter, thomas]
+        default: beide
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 1         # Shops nacheinander: beide liegen beim selben Hosting
+      matrix:
+        shop: [tretter, thomas]
+    concurrency:
+      group: shop-monitor-hourly-${{ matrix.shop }}
+      cancel-in-progress: false
+    steps:
+      - name: Shop auswählen
+        id: wahl
+        run: |
+          w="${{ github.event.inputs.shop }}"
+          if [ -z "$w" ] || [ "$w" = "beide" ] || [ "$w" = "${{ matrix.shop }}" ]; then echo "los=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.wahl.outputs.los == '1'
+      - uses: actions/setup-python@v5
+        if: steps.wahl.outputs.los == '1'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+        if: steps.wahl.outputs.los == '1'
+      - name: Prüfung ausführen
+        if: steps.wahl.outputs.los == '1'
+        env:
+          MONITOR_SHEET_ID_TRETTER: ${{ secrets.MONITOR_SHEET_ID_TRETTER }}
+          MONITOR_SHEET_ID_THOMAS: ${{ secrets.MONITOR_SHEET_ID_THOMAS }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          HEALTHCHECK_URL_HOURLY_TRETTER: ${{ secrets.HEALTHCHECK_URL_HOURLY_TRETTER }}
+          HEALTHCHECK_URL_HOURLY_THOMAS: ${{ secrets.HEALTHCHECK_URL_HOURLY_THOMAS }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: python run.py --config configs/${{ matrix.shop }}.yaml --suite hourly
+      # Keine Report-Artefakte: im öffentlichen Repo wären sie für alle herunterladbar.

@@ -1,0 +1,23 @@
+name: Zeitplan aktiv halten
+
+# GitHub pausiert geplante Workflows in öffentlichen Repos nach 60 Tagen ohne Commit.
+# Dieser Job schaltet die beiden Monitor-Workflows einmal im Monat erneut "aktiv" – ohne Commit.
+on:
+  schedule:
+    - cron: "11 6 1 * *"   # am 1. jedes Monats
+  workflow_dispatch: {}
+
+permissions:
+  actions: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for wf in monitor-hourly.yml monitor-daily.yml keepalive.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$wf/enable" && echo "aktiv: $wf"
+          done

@@ -1,0 +1,261 @@
+# =============================================================
+#  Shop-Monitor THOMAS (thomas-schuhe.de, OXID eShop) – Konfiguration
+#  Alles, was du anpassen willst, steht hier. Kein Code nötig.
+#  Technische Hintergründe zum Shop: docs/OXID-NOTIZEN.md
+# =============================================================
+
+marke:
+  name: "THOMAS"
+  kuerzel: "thomas"
+  filialen: "Boutiquen"               # TRETTER: Stores
+
+# --- Lesemodus -------------------------------------------------------------
+# Nur lesen, nichts im Shop anlegen und den Bot-Schutz nicht auslösen:
+# - kein Testbrowser, kein Test-Warenkorb
+# - alle Abrufe nacheinander mit Mindestabstand
+# - antwortet der Bot-Schutz (403/429), stoppt der Lauf sofort und speichert nichts
+# Sobald die Agentur den User-Agent (siehe shop.user_agent) freigegeben hat: aktiv: false.
+lesemodus:
+  aktiv: true
+  min_abstand_s: 1.0
+  stopp_bei_sperre: true
+  stuendlich: [smoke, journey, seo, inhalt]
+  taeglich: [technik, navigation, kaufprozess, linkcheck, categories, crawl, pagespeed]
+  grenzen:
+    crawl.max_urls: 400
+    crawl.rotieren: true
+    crawl.max_extra_links: 150
+    crawl.workers: 1
+    kategorien.produktseiten.max: 300
+    kategorien.produktseiten.workers: 1
+    kategorien.alle_x_stunden: 1
+    navigation.max_links: 80
+
+# Fehlersuche (nur manuelle Läufe): z. B. ["journey"] = nur dieses Modul, nichts speichern. Im Normalbetrieb leer.
+debug_nur: []
+start_date: "2026-12-14"
+
+shop:
+  base_url: "https://www.thomas-schuhe.de"
+  locale: ""                          # OXID: kein Storefront-Präfix
+  # Eindeutiger Name, den die Agentur freigibt. Optional Kontakt anhängen: (+mailto:<Team-Postfach>)
+  user_agent: "Thomas-ShopMonitor/1.0"
+  timeout_s: 20
+  min_abstand_s: 0.5                  # Pause zwischen zwei Abrufen, auch ohne Lesemodus
+
+# --- OXID: Adressen der Shop-Funktionen -----------------------------------
+oxid:
+  urls:
+    suche: "/index.php?cl=search&searchparam={q}"
+    warenkorb: "/warenkorb/"
+    kasse: "/index.php?cl=user"
+    konto: "/ihr-konto/"               # THOMAS: /mein-konto/ liefert 404
+    merkzettel: "/mein-merkzettel/"
+  robots_gesperrt_ok: ["/warenkorb/", "/mein-konto/", "/ihr-konto/", "/konto-eroeffnen/", "/newsletter/"]
+
+# --- Schwellen ------------------------------------------------------------
+thresholds:
+  slow_warn_s: 3.0
+  slow_high_s: 6.0
+  ssl_warn_days: 21
+  ssl_critical_days: 7
+  min_search_results: 1
+  sitemap_404_high: 10
+
+# --- Kernseiten (stündlich) ---------------------------------------------
+key_pages:
+  - { name: "Startseite",          path: "/",                           severity: KRITISCH }
+  - { name: "Warenkorb",           path: "/warenkorb/",                 severity: KRITISCH }
+  - { name: "Login/Konto",         path: "/ihr-konto/",                 severity: HOCH }
+  - { name: "Kategorie Damen",     path: "/damen/",                     severity: HOCH }
+  - { name: "Kategorie Herren",    path: "/herren/",                    severity: HOCH }
+  - { name: "Herren Sneaker",      path: "/herren/schuhe/sneaker/",     severity: HOCH }
+  - { name: "Damen Sneaker",       path: "/damen/schuhe/sneaker/",      severity: HOCH }
+  - { name: "Store-Finder",        path: "/storefinder/",               severity: MITTEL }
+  - { name: "Dauerläufer",         path: "/dauerlaeufer/",              severity: MITTEL }
+  - { name: "Versand-Infos",       path: "/versand/",                   severity: MITTEL }
+  - { name: "Retoure",             path: "/retoure/",                   severity: MITTEL }
+  - { name: "FAQ",                 path: "/haeufige-fragen-faq/",       severity: MITTEL }
+
+legal_pages:
+  - { name: "Impressum",           path: "/impressum/" }
+  - { name: "AGB",                 path: "/rechtliches-allgemeine-geschaeftsbedinungen-agb/" }
+  - { name: "Datenschutz",         path: "/rechtliches-datenschutz/" }
+  - { name: "Widerrufsrecht",      path: "/widerrufsrecht/" }
+  - { name: "Vertrag widerrufen",  path: "/vertrag-widerrufen/" }
+  - { name: "Barrierefreiheit",    path: "/barrierefreiheitserklaerung/" }
+
+# --- Kaufprozess (stündlich) --------------------------------------------
+journey:
+  search_terms: ["sneaker", "santoni", "boots"]
+  # Je Kategorie nimmt der Monitor bei jedem Lauf selbst den ersten lieferbaren Artikel mit lieferbarer Größe.
+  testartikel:
+    - { name: "Damen",  path: "/damen/schuhe/sneaker/" }
+    - { name: "Herren", path: "/herren/schuhe/sneaker/" }
+  testartikel_max_versuche: 8
+  topseller: []
+  categories:
+    - "/damen/"
+    - "/herren/"
+    - "/damen/schuhe/sneaker/"
+    - "/herren/schuhe/sneaker/"
+  # OXID-Theme-Selektoren (TRE/THO). Nur ändern, wenn die Agentur das Theme umbaut.
+  selectors:
+    product_box: ".productBox"
+    product_link: "a.listDetails[href], .product-image a[href]"
+    product_name: ".listDetails .title, .title"
+    buy_form: "form.js-oxProductForm"
+    size_available: "a.selectval[data-selection-id]"
+    size_soldout: ".selectval.outofstock-variant"
+    product_images: ".details-picture img, .details-picture [data-src]"
+    variants: ".selectval, .js-variants"
+    cart_item: ".basket-itemrow, .js-cartitem"
+    cart_total: ".grandtotal, .summary-value"
+    cart_form: "form#basket_form"
+    voucher_form: "form:has(input[name=voucherNr])"
+    load_more: ".js-load-next[data-link]"
+    count_max: ".js-count-max"
+    seo_text: ".categoryDescription"
+    breadcrumb: ".breadcrumb"
+    sort_link: "a.sortlink"
+    filter_title: ".filter-group-title"
+    no_results: "Leider keine Artikel gefunden"
+
+# --- SEO-Wächter (stündlich) ----------------------------------------------
+seo:
+  hreflang: false                      # thomas-schuhe.de nutzt kein hreflang
+  hreflang_erwartet: []
+  hreflang_ziele_pruefen: false
+  sitemap_storefronts: [""]
+  sitemaps: ["/sitemaps/sitemapIndex_shop_2.xml", "/sitemap-filter-categories.xml"]
+
+# --- Inhalte (stündlich) --------------------------------------------------
+inhalt:
+  listings:
+    - { path: "/damen/schuhe/sneaker/", waehrung: "EUR" }
+    - { path: "/herren/schuhe/sneaker/", waehrung: "EUR" }
+  kampagnen_seiten: ["/"]
+  kampagnen:                    # Aktionsbegriff (Regex) + letzter gültiger Tag (MM-TT jährlich oder JJJJ-MM-TT)
+    - { muster: "Black (Friday|Week)|Cyber (Monday|Week)", bis: "12-03" }
+    - { muster: "Adventskalender|Türchen öffnen", bis: "12-24" }
+    - { muster: "bis Weihnachten|Weihnachtsgeschenk|Geschenkideen zu Weihnachten", bis: "12-26" }
+    - { muster: "Singles ?Day", bis: "11-12" }
+
+# --- Technik & Recht von außen (täglich) ---------------------------------
+technik:
+  storefronts: [""]
+  domain_warn_tage: 60
+  domain_kritisch_tage: 30
+
+# --- Artikel je Kategorie -------------------------------------------------
+kategorien:
+  alle_x_stunden: 24
+  max_seiten: 15
+  max: 150
+  immer: []
+  ignorieren: ["/inspiration/", "/marken/", "/storefinder", "/information/"]
+  produktseiten:
+    pruefen: true
+    workers: 2
+    max: 3000
+
+# --- Link-Check ------------------------------------------------------------
+links:
+  hourly_pages:
+    - "/"
+    - "/damen/"
+    - "/herren/"
+  check_external: true
+  ignore_external_status: [403, 429, 999]
+
+# --- Täglicher Crawl -------------------------------------------------------
+crawl:
+  sitemap_url: "/sitemaps/sitemapIndex_shop_2.xml"
+  max_urls: 6000
+  workers: 2
+  check_internal_links: true
+  max_extra_links: 1500
+  max_findings_per_type: 25
+  ohne_varianten: true          # Sitemap-URLs mit ?varID= nur einmal je Artikel prüfen
+
+# --- Weitere Schritte des Kaufwegs ----------------------------------------
+kaufprozess:
+  unsinn_suchbegriff: "xqzvk7391"
+  laender: {}                   # THOMAS: kein eigener AT/CH-Kaufweg
+  filter_test:                  # Größenfilter in einer Kategorie
+    kategorie: "/herren/schuhe/sneaker/"
+    attribut: "article.nr_eusize"
+    wert: "42"
+  sortierung_test: "/herren/schuhe/sneaker/"
+
+# --- Stöbern: Menü, „Mehr laden“, SEO-Texte, Breadcrumbs ------------------
+navigation:
+  max_links: 150
+  mehr_laden_kategorien: 3
+  seo_text_min_woerter: 80
+
+# --- Browser-Test (täglich, echter Chrome) --------------------------------
+browser:
+  pages:
+    - "/"
+    - "/herren/schuhe/sneaker/"
+  buy_test_pdp: ""              # leer = Testartikel aus journey.testartikel
+  menu_kategorie: "/herren/"        # Klicktest Menü: bevorzugte Abteilung
+  block_hosts:
+    - "googletagmanager.com"
+    - "google-analytics.com"
+    - "doubleclick.net"
+    - "googleadservices.com"
+    - "econda-monitor.de"
+    - "econda.de"
+    - "trbo.com"
+    - "facebook.net"
+    - "facebook.com"
+    - "pinterest.com"
+    - "clarity.ms"
+    - "lightwidget.com"
+    - "digitaldrang.de"
+    - "googlesyndication.com"
+  lcp_gut_s: 2.5
+  lcp_schlecht_s: 4.0
+  seitengewicht_max_mb: 4
+  kleine_tippflaechen_max: 15
+  consent_selektoren: ["#usercentrics-root >> [data-testid=uc-deny-all-button]"]
+  consent_buttons: ["Ablehnen", "Alle ablehnen", "Nur notwendige", "Nur essenzielle", "Verweigern"]
+  pause_s: 2.0
+  block_warten_s: 50
+  pause_zwischen_geraeten_s: 30
+  ignore_console: ["usercentrics", "favicon", "gtm", "gtag", "econda", "trbo", "etrusted", "apple-pay", "lightwidget"]
+
+# --- Core Web Vitals über PageSpeed Insights ------------------------------
+pagespeed:
+  urls:
+    - "/"
+    - "/herren/schuhe/sneaker/"
+  lcp_s: 2.5
+  inp_ms: 200
+  fcp_s: 1.8
+  ttfb_s: 0.8
+  score_min: 50
+  cls: 0.1
+
+# --- Ergebnisse fürs Dashboard --------------------------------------------
+# Sheet-ID kommt aus dem GitHub-Secret MONITOR_SHEET_ID_THOMAS.
+sheet:
+  spreadsheet_id: ""
+  secret_name: "MONITOR_SHEET_ID_THOMAS"
+  local_folder: "state/thomas"
+
+# --- Einbruch-Erkennung ----------------------------------------------------
+metrics:
+  baseline_days: 7
+  min_points: 3
+  rules: {}
+
+# --- Benachrichtigung ------------------------------------------------------
+alerts:
+  repo_oeffentlich: true        # öffentliches Repo: keine Befunde im Log, keine GitHub-Issues; Alarme per Mail + Dashboard
+  issue_min_severity: HOCH
+  github_assignee: ""
+  email_min_severity: HOCH
+  email_daily_summary: true
