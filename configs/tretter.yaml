@@ -151,8 +151,109 @@ technik:
 kategorien:
   alle_x_stunden: 24
   max_seiten: 15
-  max: 150
-  immer: []
+  max: 800                           # alle Kategorien aus Menü + Kategorie-Sitemap + immer
+  immer:                              # aus Übersicht-Kategoriestruktur.xlsx (Neutral + Marken-Unterkategorien)
+    - {name: "Alle Schuhe", path: "/alle-schuhe/"}
+    - {name: "Alle Accessoires", path: "/alle-accessoires/"}
+    - {name: "Alle Neuheiten", path: "/alle-neuheiten/"}
+    - {name: "Alle Sale-Artikel", path: "/alle-sale-artikel/"}
+    - {name: "Birkenstock Arizona", path: "/marken/birkenstock/arizona/"}
+    - {name: "Birkenstock Boston", path: "/marken/birkenstock/boston/"}
+    - {name: "Birkenstock Gizeh", path: "/marken/birkenstock/gizeh/"}
+    - {name: "Birkenstock Utti", path: "/marken/birkenstock/utti/"}
+    - {name: "Birkenstock Florida", path: "/marken/birkenstock/florida/"}
+    - {name: "Birkenstock Rio", path: "/marken/birkenstock/rio/"}
+    - {name: "Birkenstock Milano", path: "/marken/birkenstock/milano/"}
+    - {name: "Birkenstock Catalina", path: "/marken/birkenstock/catalina/"}
+    - {name: "Birkenstock Mayari", path: "/marken/birkenstock/mayari/"}
+    - {name: "Birkenstock Madrid", path: "/marken/birkenstock/madrid/"}
+    - {name: "Adidas VL Court", path: "/marken/adidas/vl-court/"}
+    - {name: "Adidas Barreda", path: "/marken/adidas/barreda/"}
+    - {name: "Adidas Grand Court", path: "/marken/adidas/grand-court/"}
+    - {name: "Adidas Adiletten", path: "/marken/adidas/adiletten/"}
+    - {name: "Adidas Duramo", path: "/marken/adidas/duramo/"}
+    - {name: "Adidas Terrex", path: "/marken/adidas/terrex/"}
+    - {name: "Adidas Pureboost", path: "/marken/adidas/pureboost/"}
+    - {name: "Ara Osaka", path: "/marken/ara/osaka/"}
+    - {name: "Ara Rom", path: "/marken/ara/rom/"}
+    - {name: "Asics Gel-1130", path: "/marken/asics/gel-1130/"}
+    - {name: "Asics Japan", path: "/marken/asics/japan/"}
+    - {name: "Asics Gel Comulus", path: "/marken/asics/gel-cumulus/"}
+    - {name: "Asics Gel Venture", path: "/marken/asics/gel-venture/"}
+    - {name: "Asics GT 2000", path: "/marken/asics/gt-2000/"}
+    - {name: "Brooks Ghost", path: "/marken/brooks/ghost/"}
+    - {name: "Brooks Glycerin", path: "/marken/brooks/glycerin/"}
+    - {name: "Brooks Cascadia", path: "/marken/brooks/cascadia/"}
+    - {name: "Ecco Terracruise", path: "/marken/ecco/terracruise/"}
+    - {name: "Ecco Soft", path: "/marken/ecco/soft/"}
+    - {name: "GANT Cuzima", path: "/marken/gant/cuzima/"}
+    - {name: "GANT Cuzmo", path: "/marken/gant/cuzmo/"}
+    - {name: "GEOX Spherica", path: "/marken/geox/spherica/"}
+    - {name: "GEOX Flextrid", path: "/marken/geox/flextrid/"}
+    - {name: "Paul Green Sneaker", path: "/marken/paul-green/sneaker/"}
+    - {name: "Paul Green Ballerinas & Pumps", path: "/marken/paul-green/ballerinas-pumps/"}
+    - {name: "Paul Green Schnürschuhe & Slipper", path: "/marken/paul-green/schnuerschuhe-slipper/"}
+    - {name: "Paul Green Sandalen & Pantoletten", path: "/marken/paul-green/sandalen-pantoletten/"}
+    - {name: "Paul Green Stiefeletten & Boots", path: "/marken/paul-green/stiefeletten-boots/"}
+    - {name: "Paul Green Winterschuhe", path: "/marken/paul-green/winterschuhe/"}
+    - {name: "Marc O´Polo Handtaschen", path: "/marken/marc-o-polo/handtaschen/"}
+    - {name: "Marc O´Polo Rucksäcke & Umhängetaschen", path: "/marken/marc-o-polo/rucksaecke-umhaengetaschen/"}
+    - {name: "Marc O´Polo Sneaker", path: "/marken/marc-o-polo/sneaker/"}
+    - {name: "Marc O´Polo Stiefel & Stiefeletten", path: "/marken/marc-o-polo/stiefel-stiefeletten/"}
+    - {name: "Copenhagen Sneaker", path: "/marken/copenhagen-studios/sneaker/"}
+    - {name: "Copenhagen Chelsea Boots", path: "/marken/copenhagen-studios/chelsea-boots/"}
+    - {name: "Panama Jack Winterstiefel", path: "/marken/panama-jack/winterstiefel/"}
+    - {name: "Panama Jack Stiefeletten & Boots", path: "/marken/panama-jack/stiefeletten-boots/"}
+    - {name: "Panama Jack Winterschuhe & Schnürschuhe", path: "/marken/panama-jack/winterschuhe-schnuerschuhe/"}
+    - {name: "Panama Jack Sandalen", path: "/marken/panama-jack/sandalen/"}
+    - {name: "Konstantin Starke Slingpumps & Pumps", path: "/marken/konstantin-starke/slingpumps-pumps/"}
+    - {name: "Konstantin Starke Slipper & Ballerinas", path: "/marken/konstantin-starke/slipper-ballerinas/"}
+    - {name: "Konstantin Starke Sneaker & Schnürschuhe", path: "/marken/konstantin-starke/sneaker-schnuerschuhe/"}
+    - {name: "Konstantin Starke Sandalen & Pantoletten", path: "/marken/konstantin-starke/sandalen-pantoletten/"}
+    - {name: "Konstantin Starke Stiefeletten & Boots", path: "/marken/konstantin-starke/stiefeletten-boots/"}
+    - {name: "Konstantin Starke Winterschuhe & Hausschuhe", path: "/marken/konstantin-starke/winterschuhe-hausschuhe/"}
+    - {name: "Konstantin Starke Gürtel", path: "/marken/konstantin-starke/guertel/"}
+    - {name: "Dr. Martens Stiefeletten", path: "/marken/dr-martens/stiefeletten/"}
+    - {name: "Dr. Martens Boots & Stiefel", path: "/marken/dr-martens/boots-stiefel/"}
+    - {name: "Dr. Martens Sandalen & Pantoletten", path: "/marken/dr-martens/sandalen-pantoletten/"}
+    - {name: "Dr. Martens Schnürschuhe & Slipper", path: "/marken/dr-martens/schnuerschuhe-slipper/"}
+    - {name: "Dr. Martens Pflegeprodukte", path: "/marken/dr-martens/pflegeprodukte/"}
+    - {name: "Gabor Sandalen & Pantoletten", path: "/marken/gabor/sandalen-pantoletten/"}
+    - {name: "Gabor Sneaker & Slipper", path: "/marken/gabor/sneaker-slipper/"}
+    - {name: "Gabor Ballerinas & Pumps", path: "/marken/gabor/ballerinas-pumps/"}
+    - {name: "Gabor Stiefeletten & Boots", path: "/marken/gabor/stiefeletten-boots/"}
+    - {name: "Gabor Schnürschuhe", path: "/marken/gabor/schnuerschuhe/"}
+    - {name: "Zahira Sneaker & Slipper", path: "/marken/zahira/sneaker-slipper/"}
+    - {name: "Zahira Pantoletten", path: "/marken/zahira/pantoletten/"}
+    - {name: "Zahira Ballerinas", path: "/marken/zahira/ballerinas/"}
+    - {name: "Zahira Schnürschuhe", path: "/marken/zahira/schnuerschuhe/"}
+    - {name: "Zahira Stiefeletten & Boots", path: "/marken/zahira/stiefeletten-boots/"}
+    - {name: "Zahira Taschen", path: "/marken/zahira/taschen/"}
+    - {name: "Tommy Hilfiger Sneaker & Slipper", path: "/marken/tommy-hilfiger/sneaker-slipper/"}
+    - {name: "Tommy Hilfiger Zehentrenner & Pantoletten", path: "/marken/tommy-hilfiger/zehentrenner-pantoletten/"}
+    - {name: "Tommy Hilfiger Stiefeletten & Boots", path: "/marken/tommy-hilfiger/stiefeletten-boots/"}
+    - {name: "Lloyd Business Schuhe & Schnürschuhe", path: "/marken/lloyd/business-schuhe-schnuerschuhe/"}
+    - {name: "Lloyd Sneaker", path: "/marken/lloyd/sneaker/"}
+    - {name: "Lloyd Slipper & Mokassins", path: "/marken/lloyd/slipper-mokassins/"}
+    - {name: "Lloyd Stiefeletten & Boots", path: "/marken/lloyd/stiefeletten-boots/"}
+    - {name: "Lloyd Ballerinas", path: "/marken/lloyd/ballerinas/"}
+    - {name: "Lendvay & Schwarcz Business-Schuhe & Schnürschuhe", path: "/marken/lendvay-schwarcz/business-schuhe-schnuerschuhe/"}
+    - {name: "Lendvay & Schwarcz Slipper", path: "/marken/lendvay-schwarcz/slipper/"}
+    - {name: "Lendvay & Schwarcz Stiefeletten & Boots", path: "/marken/lendvay-schwarcz/stiefeletten-boots/"}
+    - {name: "Pius Gabor Sneaker", path: "/marken/pius-gabor/sneaker/"}
+    - {name: "Pius Gabor Schnürschuhe", path: "/marken/pius-gabor/schnuerschuhe/"}
+    - {name: "Pius Gabor Stiefeletten & Boots", path: "/marken/pius-gabor/stiefeletten-boots/"}
+    - {name: "Terry Sandalen & Espadrilles", path: "/marken/terry/sandalen-espadrilles/"}
+    - {name: "Terry Ballerinas", path: "/marken/terry/ballerinas/"}
+    - {name: "Terry Sneaker & Schnürschuhe", path: "/marken/terry/sneaker-schnuerschuhe/"}
+    - {name: "Terry Pumps", path: "/marken/terry/pumps/"}
+    - {name: "Terry Slipper", path: "/marken/terry/slipper/"}
+    - {name: "Terry Stiefeletten & Boots", path: "/marken/terry/stiefeletten-boots/"}
+    - {name: "George Watts Slingpumps & Pumps", path: "/marken/george-watts/slingpumps-pumps/"}
+    - {name: "George Watts Ballerinas", path: "/marken/george-watts/ballerinas/"}
+    - {name: "George Watts Slipper & Mokassins", path: "/marken/george-watts/slipper-mokassins/"}
+    - {name: "George Watts Sandalen", path: "/marken/george-watts/sandalen/"}
+    - {name: "George Watts Stiefeletten & Boots", path: "/marken/george-watts/stiefeletten-boots/"}
   ignorieren: ["/inspiration/", "/marken/", "/storefinder", "/information/"]
   produktseiten:
     pruefen: true

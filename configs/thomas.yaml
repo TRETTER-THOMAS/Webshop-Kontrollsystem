@@ -151,8 +151,12 @@ technik:
 kategorien:
   alle_x_stunden: 24
   max_seiten: 15
-  max: 150
-  immer: []
+  max: 800                           # alle Kategorien aus Menü + Kategorie-Sitemap + immer
+  immer:                              # aus Übersicht-Kategoriestruktur.xlsx (Neutral + Marken-Unterkategorien)
+    - {name: "Alle Schuhe", path: "/alle-schuhe/"}
+    - {name: "Alle Accessoires", path: "/alle-accessoires/"}
+    - {name: "Alle Neuheiten", path: "/alle-neuheiten/"}
+    - {name: "Alle Sale-Artikel", path: "/alle-sale-artikel/"}
   ignorieren: ["/inspiration/", "/marken/", "/storefinder", "/information/"]
   produktseiten:
     pruefen: true

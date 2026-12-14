@@ -54,6 +54,48 @@ def _ignoriert(path: str, ignorieren: list) -> bool:
     return any(p == x.lower() or p.startswith(x.lower().rstrip("/") + "/") for x in ignorieren)
 
 
+
+def _name_aus_pfad(path: str) -> str:
+    """/damen/schuhe/flache-schuhe/loafer/ -> „Loafer“ (Bereich kommt später in discover() davor)."""
+    teil = [t for t in path.strip("/").split("/") if t][-1]
+    name = teil.replace("-", " ").strip().title()
+    # häufige Umschreibungen zurückverwandeln (nicht bei Wörtern wie „Mauer“, darum nur bekannte Endungen)
+    for alt, neu in (("Schnuer", "Schnür"), ("Fuess", "Füß"), ("Fuss", "Fuß"), ("Gefuettert", "Gefüttert"),
+                     ("Umhaenge", "Umhänge"), ("Maedchen", "Mädchen"), ("Haus Schuhe", "Hausschuhe")):
+        name = name.replace(alt, neu)
+    return name
+
+
+def _aus_sitemap(shop: Shop, sess, ignorieren: list) -> list[tuple[str, str]]:
+    """[(name, pfad)] aller Kategorie-URLs aus den Kategorie-Teil-Sitemaps des Sitemap-Index."""
+    from .crawl import _locs
+    cc = shop.cfg.get("crawl") or {}
+    index = cc.get("sitemap_url")
+    if not index:
+        return []
+    try:
+        locs, ist_index = _locs(shop, sess, index)
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️  Kategorie-Sitemap nicht lesbar: {e}")
+        return []
+    teile = [u for u in locs if "categor" in urlparse(u).path.lower()] if ist_index else []
+    out = []
+    for t in teile:
+        try:
+            urls, _ = _locs(shop, sess, t)
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️  Kategorie-Sitemap {t} nicht lesbar: {e}")
+            continue
+        for u in urls:
+            p = urlparse(u)
+            if p.query or not shop.is_internal(u) or not p.path.endswith("/"):
+                continue
+            if any(x in p.path.lower() for x in OHNE) or _ignoriert(p.path, ignorieren):
+                continue
+            out.append((_name_aus_pfad(p.path), p.path))
+    return out
+
+
 def discover(shop: Shop, sess) -> list[tuple[str, str]]:
     """[(name, pfad)] aller Kategorie-Links aus dem Hauptmenü der Startseite (ohne #-Links,
     ohne Links mit Parametern wie Marken-Filter ?gender= oder Teaser-Tracking)."""
@@ -79,6 +121,10 @@ def discover(shop: Shop, sess) -> list[tuple[str, str]]:
                 continue
             text = " ".join(a.get_text(" ", strip=True).split()) or path.strip("/").split("/")[-1]
             found.append((text, path))
+    # Zusätzlich alle Kategorien aus der Kategorie-Sitemap (OXID: categories_shop_N_page_M.xml),
+    # damit auch Kategorien ohne Menüpunkt (Unterkategorien, Sale, Neuheiten …) geprüft werden.
+    if cc.get("aus_sitemap", True):
+        found += _aus_sitemap(shop, sess, ignorieren)
     seen, out = set(), []
     for name, path in fixed + found:
         if path in seen:
