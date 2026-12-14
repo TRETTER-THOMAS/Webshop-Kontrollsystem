@@ -16,7 +16,7 @@ marke:
 # - antwortet der Bot-Schutz (403/429), stoppt der Lauf sofort und speichert nichts
 # Sobald die Agentur den User-Agent (siehe shop.user_agent) freigegeben hat: aktiv: false.
 lesemodus:
-  aktiv: true
+  aktiv: false
   min_abstand_s: 1.0
   stopp_bei_sperre: true
   stuendlich: [smoke, journey, seo, inhalt]
