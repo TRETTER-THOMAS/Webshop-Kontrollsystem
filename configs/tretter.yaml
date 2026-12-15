@@ -273,7 +273,7 @@ links:
 # --- Täglicher Crawl -------------------------------------------------------
 crawl:
   sitemap_url: "/sitemaps/sitemapIndex_shop_1.xml"
-  max_urls: 6000
+  max_urls: 9000
   workers: 2
   check_internal_links: true
   max_extra_links: 1500
