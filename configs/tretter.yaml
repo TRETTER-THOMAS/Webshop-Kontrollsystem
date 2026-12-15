@@ -67,9 +67,9 @@ key_pages:
   - { name: "Startseite",          path: "/",                           severity: KRITISCH }
   - { name: "Warenkorb",           path: "/warenkorb/",                 severity: KRITISCH }
   - { name: "Login/Konto",         path: "/mein-konto/",                severity: HOCH }
-  - { name: "Kategorie Damen",     path: "/damen/",                     severity: HOCH }
-  - { name: "Kategorie Herren",    path: "/herren/",                    severity: HOCH }
-  - { name: "Kategorie Kinder",    path: "/kinder/",                    severity: HOCH }
+  - { name: "Startseite Damen",     path: "/damen/",                     severity: HOCH, gruppe: Startseiten }
+  - { name: "Startseite Herren",    path: "/herren/",                    severity: HOCH, gruppe: Startseiten }
+  - { name: "Startseite Kinder",    path: "/kinder/",                    severity: HOCH, gruppe: Startseiten }
   - { name: "Damen Sneaker",       path: "/damen/schuhe/sneaker/",      severity: HOCH }
   - { name: "Store-Finder",        path: "/storefinder/",               severity: MITTEL }
   - { name: "Dauerläufer",         path: "/dauerlaeufer/",              severity: MITTEL }
