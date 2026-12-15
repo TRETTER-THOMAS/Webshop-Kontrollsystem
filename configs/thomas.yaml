@@ -159,6 +159,7 @@ kategorien:
     - {name: "Alle Sale-Artikel", path: "/alle-sale-artikel/"}
     # SEO-Kategorien aus Keyworanalyse-Thomas-Schuhe.xlsx + Kategoriestruktur (am 15.12. erreichbar)
     - {name: "Damen › Trachtenschuhe", path: "/damen/schuhe/trachtenschuhe/"}
+    - {name: "Herren › Haferlschuhe", path: "/herren/schuhe/haferlschuhe/"}
     - {name: "Topseller Herrenschuhe", path: "/herren/topseller/"}
     - {name: "Damen Chelsea Boots SALE", path: "/damen/schuhe/boots-stiefel/chelsea-boots/sale/"}
     - {name: "Damen Chelsea Boots in Beige", path: "/damen/schuhe/boots/chelsea-boots/beige/"}
