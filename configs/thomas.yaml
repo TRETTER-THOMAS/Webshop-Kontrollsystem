@@ -152,11 +152,199 @@ kategorien:
   alle_x_stunden: 24
   max_seiten: 15
   max: 800                           # alle Kategorien aus Menü + Kategorie-Sitemap + immer
-  immer:                              # aus Übersicht-Kategoriestruktur.xlsx (Neutral + Marken-Unterkategorien)
+  immer:                              # aus Übersicht-Kategoriestruktur.xlsx (Neutral) + SEO-Kategorien THOMAS
     - {name: "Alle Schuhe", path: "/alle-schuhe/"}
     - {name: "Alle Accessoires", path: "/alle-accessoires/"}
     - {name: "Alle Neuheiten", path: "/alle-neuheiten/"}
     - {name: "Alle Sale-Artikel", path: "/alle-sale-artikel/"}
+    # SEO-Kategorien aus Keyworanalyse-Thomas-Schuhe.xlsx + Kategoriestruktur (am 15.12. erreichbar)
+    - {name: "Damen › Trachtenschuhe", path: "/damen/schuhe/trachtenschuhe/"}
+    - {name: "Topseller Herrenschuhe", path: "/herren/topseller/"}
+    - {name: "Damen Chelsea Boots SALE", path: "/damen/schuhe/boots-stiefel/chelsea-boots/sale/"}
+    - {name: "Damen Chelsea Boots in Beige", path: "/damen/schuhe/boots/chelsea-boots/beige/"}
+    - {name: "Damen Chelsea Boots Gefüttert", path: "/damen/schuhe/boots/chelsea-boots/gefuettert/"}
+    - {name: "Damen Chelsea Boots in Schwarz", path: "/damen/schuhe/boots/chelsea-boots/schwarz/"}
+    - {name: "Damen Chelsea Boots in Braun", path: "/damen/schuhe/boots/chelsea/braun/"}
+    - {name: "Damen Chelsea Boots mit Plateau", path: "/damen/schuhe/boots/chelsea/plateau/"}
+    - {name: "Damen Ballerinas in Weiß", path: "/damen/schuhe/flache-schuhe/ballerinas/weiss/"}
+    - {name: "Damen Loafer in Schwarz", path: "/damen/schuhe/flache-schuhe/loafer/schwarz/"}
+    - {name: "Damen Slipper aus Leder", path: "/damen/schuhe/flache-schuhe/slipper/leder/"}
+    - {name: "Damen Slipper in Schwarz", path: "/damen/schuhe/flache-schuhe/slipper/schwarz/"}
+    - {name: "Damen Birkenstock Hausschuhe", path: "/damen/schuhe/hausschuhe/birkenstock/"}
+    - {name: "Damen Pumps in Schwarz", path: "/damen/schuhe/pumps/schwarz/"}
+    - {name: "Sportliche Schnürschuhe für Damen", path: "/damen/schuhe/schnuerschuhe/sportlich/"}
+    - {name: "Damen Sneaker in Beige", path: "/damen/schuhe/sneaker/beige/"}
+    - {name: "Damen Sneaker in Bunt", path: "/damen/schuhe/sneaker/bunt/"}
+    - {name: "Damen Sneaker in Schwarz", path: "/damen/schuhe/sneaker/schwarz/"}
+    - {name: "Damen Sneaker in Weiß", path: "/damen/schuhe/sneaker/weiss/"}
+    - {name: "Damen Stiefel in Beige", path: "/damen/schuhe/stiefel/beige/"}
+    - {name: "Damen Stiefel in Braun", path: "/damen/schuhe/stiefel/braun/"}
+    - {name: "Damen Stiefel in Schwarz", path: "/damen/schuhe/stiefel/schwarz/"}
+    - {name: "Damen Stiefeletten in Beige", path: "/damen/schuhe/stiefeletten/beige/"}
+    - {name: "Damen Stiefeletten in Blau", path: "/damen/schuhe/stiefeletten/blau/"}
+    - {name: "Damen Stiefeletten in Braun", path: "/damen/schuhe/stiefeletten/braun/"}
+    - {name: "Damen Stiefeletten in Schwarz", path: "/damen/schuhe/stiefeletten/schwarz/"}
+    - {name: "Herren Business Schuhe in Schwarz", path: "/herren/schuhe/anzug-businessschuhe/schwarz/"}
+    - {name: "Herren Chelsea Boots in Braun", path: "/herren/schuhe/boots-stiefel/chelsea-boots/braun/"}
+    - {name: "Herren Chelsea Boots in Schwarz", path: "/herren/schuhe/boots-stiefel/chelsea-boots/schwarz/"}
+    - {name: "Herren Birkenstock Hausschuhe", path: "/herren/schuhe/hausschuhe/birkenstock/"}
+    - {name: "Herren Schnürschuhe in Braun", path: "/herren/schuhe/schnuerschuhe/braun/"}
+    - {name: "Herren Loafer in Braun", path: "/herren/schuhe/slipper-mokassins/loafer/braun/"}
+    - {name: "Abro Taschen SALE", path: "/marken/abro/taschen/sale/"}
+    - {name: "AGL Schuhe Damen", path: "/marken/agl/damen/"}
+    - {name: "AGL Sneaker", path: "/marken/agl/sneaker/"}
+    - {name: "Birkenstock Schuhe Damen", path: "/marken/birkenstock/damen/"}
+    - {name: "Birkenstock Damen Arizona", path: "/marken/birkenstock/damen/arizona/"}
+    - {name: "Birkenstock Schuhe Herren", path: "/marken/birkenstock/herren/"}
+    - {name: "Birkenstock Arizona Herren", path: "/marken/birkenstock/herren/arizona/"}
+    - {name: "BOSS Schuhe Herren", path: "/marken/boss/herren/"}
+    - {name: "Copenhagen Studios Boots", path: "/marken/copenhagen-studios/boots/"}
+    - {name: "Copenhagen Schuhe Damen", path: "/marken/copenhagen/damen/"}
+    - {name: "Panama Jack Schuhe Damen", path: "/marken/panama-jack/damen/"}
+    - {name: "Panama Jack Schuhe Herren", path: "/marken/panama-jack/herren/"}
+    - {name: "Paul Green Schuhe Damen", path: "/marken/paul-green/damen/"}
+    - {name: "UGG Schuhe Damen", path: "/marken/ugg/damen/"}
+    - {name: "UGG SALE", path: "/marken/ugg/sale/"}
+    - {name: "Veja Schuhe Damen", path: "/marken/veja/damen/"}
+    - {name: "Veja Schuhe Herren", path: "/marken/veja/herren/"}
+    - {name: "Weiße Schuhe mit Absatz", path: "/schuhe/weisse-schuhe/absatz/"}
+    - {name: "Abro", path: "/marken/abro/"}
+    - {name: "Anokhi", path: "/marken/anokhi/"}
+    - {name: "Bergal", path: "/marken/bergal/"}
+    - {name: "Collonil", path: "/marken/collonil/"}
+    - {name: "Falke", path: "/marken/falke/"}
+    - {name: "Inuikii", path: "/marken/inuikii/"}
+    - {name: "No Name", path: "/marken/no-name/"}
+    - {name: "SORBET ISLAND", path: "/marken/sorbet-island/"}
+    - {name: "Sorel", path: "/marken/sorel/"}
+    - {name: "Veja", path: "/marken/veja/"}
+    - {name: "Visona", path: "/marken/visona/"}
+    - {name: "AGL", path: "/marken/agl/"}
+    - {name: "Ammann", path: "/marken/ammann/"}
+    - {name: "Arche", path: "/marken/arche/"}
+    - {name: "Benson´s", path: "/marken/benson-s/"}
+    - {name: "Birkenstock", path: "/marken/birkenstock/"}
+    - {name: "Blauer", path: "/marken/blauer/"}
+    - {name: "Bogner", path: "/marken/bogner/"}
+    - {name: "Boss", path: "/marken/boss/"}
+    - {name: "Brunate", path: "/marken/brunate/"}
+    - {name: "Casadei", path: "/marken/casadei/"}
+    - {name: "Caval", path: "/marken/caval/"}
+    - {name: "Coccinelle", path: "/marken/coccinelle/"}
+    - {name: "Copenhagen Studios", path: "/marken/copenhagen-studios/"}
+    - {name: "Dirndl & Bua", path: "/marken/dirndl-bua-tre/"}
+    - {name: "Dr. Martens", path: "/marken/dr-martens/"}
+    - {name: "George Watts", path: "/marken/george-watts/"}
+    - {name: "GIO+", path: "/marken/gio/"}
+    - {name: "Henderson Baracco", path: "/marken/henderson-baracco/"}
+    - {name: "Hogan", path: "/marken/hogan/"}
+    - {name: "Ilse Jacobsen", path: "/marken/ilse-jacobsen/"}
+    - {name: "Kennel & Schmenger", path: "/marken/kennel-schmenger/"}
+    - {name: "Konstantin Starke", path: "/marken/konstantin-starke/"}
+    - {name: "Lemargo", path: "/marken/lemargo/"}
+    - {name: "Lemon Jelly", path: "/marken/lemon-jelly/"}
+    - {name: "Liebeskind", path: "/marken/liebeskind/"}
+    - {name: "Ludwig Reiter", path: "/marken/ludwig-reiter/"}
+    - {name: "Magnanni", path: "/marken/magnanni/"}
+    - {name: "Mania Exclusive", path: "/marken/mania-exclusive/"}
+    - {name: "Mania", path: "/marken/mania/"}
+    - {name: "MRP", path: "/marken/mrp/"}
+    - {name: "Officine Creative", path: "/marken/officine-creative/"}
+    - {name: "Panama Jack", path: "/marken/panama-jack/"}
+    - {name: "Paul Green", path: "/marken/paul-green/"}
+    - {name: "Peter Kaiser", path: "/marken/peter-kaiser/"}
+    - {name: "Premiata", path: "/marken/premiata/"}
+    - {name: "Pretty Ballerinas", path: "/marken/pretty-ballerinas/"}
+    - {name: "Ralph Harrison", path: "/marken/ralph-harrison/"}
+    - {name: "Santoni", path: "/marken/santoni/"}
+    - {name: "Sergio Rossi", path: "/marken/sergio-rossi/"}
+    - {name: "Snocks", path: "/marken/snocks/"}
+    - {name: "Stuart Weitzman", path: "/marken/stuart-weitzman/"}
+    - {name: "Superga", path: "/marken/superga/"}
+    - {name: "Trumans", path: "/marken/trumans/"}
+    - {name: "UGG", path: "/marken/ugg/"}
+    - {name: "Unützer", path: "/marken/unuetzer/"}
+    - {name: "Topseller Damenschuhe", path: "/damen/topseller-damenschuhe/"}
+    - {name: "Alle Marken von A-Z", path: "/herren/marken/"}
+    - {name: "Arbiter", path: "/marken/arbiter/"}
+    - {name: "ARKK Copenhagen", path: "/marken/arkk-copenhagen/"}
+    - {name: "Canada Snow", path: "/marken/canada-snow/"}
+    - {name: "Enzo Verdicchio", path: "/marken/enzo-verdicchio/"}
+    - {name: "Flamingos Life", path: "/marken/flamingos-life/"}
+    - {name: "Melvin&Hamilton", path: "/marken/melvin-hamilton/"}
+    - {name: "Ralph Harrison Edition", path: "/marken/ralph-harrison-edition/"}
+    - {name: "Thomas", path: "/marken/thomas/"}
+    - {name: "Herren Loafer aus Wildleder", path: "/herren/schuhe/slipper-mokassins/loafer/schwarz/"}
+    - {name: "Herren Slipper in weiss", path: "/herren/schuhe/slipper-mokassins/slipper/schwarz/"}
+    - {name: "Marken › Copenhagen Chelsea Boots", path: "/marken/copenhagen-studios/chelsea-boots/"}
+    - {name: "Copenhagen Studios Schuhe für Damen", path: "/marken/copenhagen-studios/damen/"}
+    - {name: "Schwarz-weiße Schuhe", path: "/schuhe/schwarz-weiss/"}
+    - {name: "Damen Hausschuhe mit Fell", path: "/damen/schuhe/hausschuhe/fell/"}
+    - {name: "Damen Hausschuhe aus Leder", path: "/damen/schuhe/hausschuhe/leder/"}
+    - {name: "Warme Damen Hausschuhe", path: "/damen/schuhe/hausschuhe/warm/"}
+    - {name: "Herren Hausschuhe aus Leder", path: "/herren/schuhe/hausschuhe/leder/"}
+    - {name: "Herren Schnürstiefel", path: "/herren/schuhe/boots-stiefel/schnuerstiefel/"}
+    - {name: "Herren Slipper aus Leder", path: "/herren/schuhe/slipper-mokassins/slipper/leder/"}
+    - {name: "Herren Sneaker in Schwarz", path: "/herren/schuhe/sneaker/schwarz/"}
+    - {name: "Herren Sneaker in Weiss", path: "/herren/schuhe/sneaker/weiss/"}
+    - {name: "Herren Stiefel in Schwarz", path: "/herren/schuhe/boots-stiefel/schwarz/"}
+    - {name: "Weiße Schuhe für Herren (weiss)", path: "/herren/schuhe/weiss/"}
+    - {name: "Hogan Sneaker", path: "/marken/hogan/sneaker/"}
+    - {name: "Hohe schwarze Schuhe", path: "/schuhe/schwarz/hoch/"}
+    - {name: "Hohe Damen Stiefel", path: "/damen/schuhe/stiefel/hohe/"}
+    - {name: "Damen Hausschuhe mit Lammfell", path: "/damen/schuhe/hausschuhe/lammfell/"}
+    - {name: "Herren Loafer aus Leder", path: "/herren/schuhe/slipper-mokassins/loafer/leder/"}
+    - {name: "Herren Mokkasins aus Leder", path: "/herren/schuhe/slipper-mokassins/mokassins/leder/"}
+    - {name: "Damen Schnürschuhe aus leder", path: "/damen/schuhe/schnuerschuhe/leder/"}
+    - {name: "Herren Sneaker aus Leder", path: "/herren/schuhe/sneaker/leder/"}
+    - {name: "Leder Damen Stiefel", path: "/damen/schuhe/stiefel/leder/"}
+    - {name: "Leder Damen Stiefeletten", path: "/damen/schuhe/stiefeletten/leder/"}
+    - {name: "Damen Loafer in braun", path: "/damen/schuhe/flache-schuhe/loafer/braun/"}
+    - {name: "Damen Loafer in beige", path: "/damen/schuhe/flache-schuhe/loafer/beige/"}
+    - {name: "Damen Loafer aus Leder", path: "/damen/schuhe/flache-schuhe/loafer/leder/"}
+    - {name: "Damen Mokkasins in braun", path: "/damen/schuhe/flache-schuhe/mokassins/braun/"}
+    - {name: "Damen Mokkasins aus Leder", path: "/damen/schuhe/flache-schuhe/mokassins/leder/"}
+    - {name: "Damen Mokkasins in schwarz", path: "/damen/schuhe/flache-schuhe/mokassins/schwarz/"}
+    - {name: "Plateau-Sneaker für Damen", path: "/damen/schuhe/sneaker/plateau/"}
+    - {name: "Plateau Damen Stiefel", path: "/damen/schuhe/stiefel/plateau/"}
+    - {name: "Plateau Damen Stiefeletten", path: "/damen/schuhe/stiefeletten/plateau/"}
+    - {name: "Damen Pumps in rot", path: "/damen/schuhe/pumps/rot/"}
+    - {name: "Damen Stiefeletten rot", path: "/damen/schuhe/stiefeletten/rot/"}
+    - {name: "Santoni Sneaker", path: "/marken/santoni/sneaker/"}
+    - {name: "Damen Schnürschuhe in blau", path: "/damen/schuhe/schnuerschuhe/blau/"}
+    - {name: "Damen Schnürschuhe in schwarz", path: "/damen/schuhe/schnuerschuhe/schwarz/"}
+    - {name: "Damen Schnürschuhe in rot", path: "/damen/schuhe/schnuerschuhe/rot/"}
+    - {name: "Schwarze Schuhe", path: "/alle-schuhe/schwarz/"}
+    - {name: "Schwarze Schuhe für Damen", path: "/damen/schuhe/schwarze-schuhe/"}
+    - {name: "Schwarze flache Schuhe für Damen", path: "/damen/schuhe/schwarze-flache-schuhe/"}
+    - {name: "Schwarze Schuhe für Herren", path: "/herren/schuhe/schwarze-schuhe/"}
+    - {name: "Schwarze Schuhe mit Absatz", path: "/schuhe/schwarze-schuhe-mit-absatz/"}
+    - {name: "Damen Sneaker in Blau", path: "/damen/schuhe/sneaker/blau/"}
+    - {name: "Damen Sneaker in Weiß aus Leder", path: "/damen/schuhe/sneaker/weiss/leder/"}
+    - {name: "Winter Sneaker für Damen", path: "/damen/schuhe/sneaker/winter/"}
+    - {name: "Damen Stiefel mit Absatz", path: "/damen/schuhe/stiefel/absatz/"}
+    - {name: "Herren Stiefel mit Lammfell", path: "/herren/schuhe/boots-stiefel/lammfell/"}
+    - {name: "Damen Stiefeletten Leder Braun", path: "/damen/schuhe/stiefeletten/leder/braun/"}
+    - {name: "Stiefeletten für Damen mit Absatz", path: "/damen/schuhe/stiefeletten/absatz/"}
+    - {name: "Damen Winterstiefel warm", path: "/damen/schuhe/stiefel/winterstiefel/warm/"}
+    - {name: "Weiße Schuhe für Herren (weiss-tre)", path: "/herren/schuhe/weiss-tre/"}
+    - {name: "Weiße Schuhe", path: "/schuhe/weisse-schuhe/"}
+    - {name: "Weiße Schuhe für Damen", path: "/damen/schuhe/weisse-schuhe/"}
+    - {name: "Weiße elegante Schuhe für Damen", path: "/damen/schuhe/weiss/elegant/"}
+    - {name: "Damen Winterstiefel gefüttert", path: "/damen/schuhe/stiefel/winterstiefel/gefuettert/"}
+    - {name: "Herren Winterstiefel gefüttert", path: "/herren/schuhe/boots-stiefel/winterstiefel/gefuettert/"}
+    - {name: "Marken › Birkenstock Arizona", path: "/marken/birkenstock/arizona/"}
+    - {name: "Marken › Birkenstock Boston", path: "/marken/birkenstock/boston/"}
+    - {name: "Marken › Birkenstock Gizeh", path: "/marken/birkenstock/gizeh/"}
+    - {name: "Marken › Birkenstock Madrid", path: "/marken/birkenstock/madrid/"}
+    - {name: "Marken › Konstantin Starke Sneaker & Schnürschuhe", path: "/marken/konstantin-starke/sneaker-schnuerschuhe/"}
+    - {name: "Marken › Konstantin Starke Sandalen & Pantoletten", path: "/marken/konstantin-starke/sandalen-pantoletten/"}
+    - {name: "Marken › Konstantin Starke Stiefeletten & Boots", path: "/marken/konstantin-starke/stiefeletten-boots/"}
+    - {name: "Marken › Dr. Martens Stiefeletten", path: "/marken/dr-martens/stiefeletten/"}
+    - {name: "Damen › Sportschuhe Neuheiten", path: "/damen/neuheiten/sportschuhe-neuheiten/"}
+    - {name: "Herren › Sportschuhe Neuheiten", path: "/herren/neuheiten/sportschuhe-neuheiten/"}
+    - {name: "Herren › Winterschuhe Sale", path: "/herren/sale/winterschuhe-sale/"}
+    - {name: "Damen › Winterschuhe Sale", path: "/damen/sale/winterschuhe-sale/"}
   ignorieren: ["/inspiration/", "/marken/", "/storefinder", "/information/"]
   produktseiten:
     pruefen: true
