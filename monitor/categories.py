@@ -252,6 +252,7 @@ def run(shop: Shop) -> Result:
     from datetime import datetime, timedelta, timezone
     every = int(cc.get("alle_x_stunden", 1) or 1)
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and (datetime.now(timezone.utc) - timedelta(minutes=17)).hour % every:  # GitHub startet oft verspätet
+        res.stats["uebersprungen"] = True
         return res
     box = _sel(shop, "product_box", ".productBox")
     sess = besucher_session(shop)

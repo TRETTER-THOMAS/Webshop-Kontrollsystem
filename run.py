@@ -30,8 +30,8 @@ SUITES = {
     "seo": [seo],
     "inhalt": [inhalt],
     "technik": [technik],
-    "hourly": [smoke, journey, kaufprozess, navigation, linkcheck, seo, inhalt, categories],
-    "daily": [crawl, browser, technik],
+    "hourly": [smoke, journey, kaufprozess, navigation, linkcheck, seo, inhalt],
+    "daily": [categories, crawl, browser, technik],
     "pagespeed": [pagespeed],
 }
 MODULE = {m.__name__.split(".")[-1]: m for ms in SUITES.values() for m in ms}
@@ -99,7 +99,8 @@ def main():
             for f in teil.findings:
                 f.modul = f.modul or name
             total.merge(teil)
-            gelaufen.add(name)
+            if not teil.stats.get("uebersprungen"):   # übersprungen = nicht geprüft: alte Befunde bleiben offen
+                gelaufen.add(name)
         except Exception as e:  # noqa: BLE001 – ein kaputter Check darf den Rest nicht stoppen
             total.add("HOCH", "Monitor", f"Prüfmodul '{name}' ist abgestürzt", "", f"{type(e).__name__}: {e}"[:300],
                       "Monitor-Code prüfen (evtl. hat sich das Shop-Theme geändert).")
