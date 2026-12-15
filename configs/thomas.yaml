@@ -76,6 +76,12 @@ key_pages:
   - { name: "Versand-Infos",       path: "/versand/",                   severity: MITTEL }
   - { name: "Retoure",             path: "/retoure/",                   severity: MITTEL }
   - { name: "FAQ",                 path: "/haeufige-fragen-faq/",       severity: MITTEL }
+  # Boutique-Seiten (aus dem Storefinder, Stand 15.12.2026)
+  - { name: "Boutique Hohenzollernstraße 14", path: "/store/hohenzollernstrasse-14/", severity: MITTEL, gruppe: Boutiquen }
+  - { name: "Boutique bei LUDWIG BECK", path: "/store/thomas-bei-ludwig-beck/", severity: MITTEL, gruppe: Boutiquen }
+  - { name: "Boutique DEZ", path: "/store/weichser-weg-5/", severity: MITTEL, gruppe: Boutiquen }
+  - { name: "Boutique Weinstraße 9", path: "/store/weinstrasse-9/", severity: MITTEL, gruppe: Boutiquen }
+  - { name: "Boutique Augsburg", path: "/store/willy-brandt-platz-1/", severity: MITTEL, gruppe: Boutiquen }
 
 legal_pages:
   - { name: "Impressum",           path: "/impressum/" }

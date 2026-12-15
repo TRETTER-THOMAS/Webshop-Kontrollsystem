@@ -76,6 +76,26 @@ key_pages:
   - { name: "Versand-Infos",       path: "/versand/",                   severity: MITTEL }
   - { name: "Retoure",             path: "/service-uebersicht/retoure/",severity: MITTEL }
   - { name: "FAQ",                 path: "/haeufige-fragen-faq/",       severity: MITTEL }
+  # Storeseiten (aus dem Storefinder, Stand 15.12.2026)
+  - { name: "Store Ingolstadt", path: "/store/am-westpark-6/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Wöhrl Würzburg", path: "/store/beim-grafeneckart-10/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Würzburg Domstraße 38", path: "/store/domstrasse-38/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Feringastrasse 4", path: "/store/feringastrasse-4/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Olympia Einkaufszentrum", path: "/store/hanauer-strasse-68/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Erlangen", path: "/store/hauptstrasse-7/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Parsdorf", path: "/store/heimstettener-strasse-1/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Outlet im WOW (Wöhrl Outlet Welt)", path: "/store/koenigstrasse-42-52/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Wöhrl Nürnberg", path: "/store/ludwigsplatz-12-18/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Neuhauser Straße 1A", path: "/store/neuhauser-strasse-1a/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Neuhauser Straße 39", path: "/store/neuhauser-strasse-39/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Nuernberger Strasse 7", path: "/store/nuernberger-strasse-7/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Nymphenburger Strasse 167", path: "/store/nymphenburger-strasse-167/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Pasing Arcaden", path: "/store/pasinger-bahnhofsplatz-5/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Ansbach", path: "/store/residenzstrasse-2-6/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Sendlinger Straße 2", path: "/store/sendlinger-str-2/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store PEP Einkaufscenter", path: "/store/thomas-dehler-strasse-10/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Donau-Einkaufszentrum", path: "/store/weichser-weg-5/", severity: MITTEL, gruppe: Stores }
+  - { name: "Store Riem Arcarden", path: "/store/willy-brandt-allee-5/", severity: MITTEL, gruppe: Stores }
 
 legal_pages:
   - { name: "Impressum",           path: "/impressum/" }

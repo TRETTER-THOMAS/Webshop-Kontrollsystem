@@ -91,8 +91,8 @@ def run(shop: Shop) -> Result:
                     "Seite wiederherstellen bzw. Footer-Link korrigieren.")
         else:
             res.ok("Recht", f"Rechtsseite {p['name']}")
-    for g, key in (("Startseiten", "startseiten"), ("Service & Recht", "service")):
-        rows = [e for e in erreich if e["gruppe"] == g]
+    for gs, key in ((("Startseiten",), "startseiten"), (("Service & Recht",), "service"), (("Stores", "Boutiquen"), "stores")):
+        rows = [e for e in erreich if e["gruppe"] in gs]
         res.stats[key + "_gesamt"] = len(rows)
         res.stats[key + "_ok"] = sum(e["ok"] for e in rows)
     res.stats.setdefault("erreichbarkeit", []).extend(erreich)

@@ -27,6 +27,8 @@ METRICS = {
     "startseiten_gesamt":     ("Startseiten geprüft", "", "Erreichbarkeit & Technik", None),
     "service_ok":             ("Service- & Rechtsseiten erreichbar", "", "Erreichbarkeit & Technik", {"rule": "drop", "hoch": 1, "kritisch": 30, "min_abs": 1}),
     "service_gesamt":         ("Service- & Rechtsseiten geprüft", "", "Erreichbarkeit & Technik", None),
+    "stores_ok":              ("Storeseiten erreichbar", "", "Erreichbarkeit & Technik", {"rule": "drop", "hoch": 1, "kritisch": 30, "min_abs": 1}),
+    "stores_gesamt":          ("Storeseiten geprüft", "", "Erreichbarkeit & Technik", None),
     "kategorien_ok":          ("Kategorien erreichbar", "", "Erreichbarkeit & Technik", {"rule": "drop", "hoch": 5, "kritisch": 20, "min_abs": 1}),
     "kategorien_gesamt":      ("Kategorien geprüft", "", "Erreichbarkeit & Technik", {"rule": "drop", "hoch": 20, "kritisch": 50, "min_abs": 3}),
     "pdp_ok":                 ("Produktseiten erreichbar", "", "Erreichbarkeit & Technik", {"rule": "drop", "hoch": 10, "kritisch": 30, "min_abs": 20}),
