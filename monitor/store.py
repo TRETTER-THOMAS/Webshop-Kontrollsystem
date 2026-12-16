@@ -37,7 +37,9 @@ TABS = {
     "Referenz": ["Schlüssel", "Wert", "Hash", "Stand"],
     "Screenshots": ["Fingerprint", "Bild", "Seite", "Stand"],
     "Prüfungen": ["ID", "Thema", "Bereich", "Prüfung", "Ergebnis", "Detail", "Häufigkeit", "Stand", "Vorher", "Vorher Stand"],
+    "Problemseiten": ["Fingerprint", "Befund", "Seite", "URL", "Detail", "Stand"],
 }
+MAX_SEITEN_JE_BEFUND = 3000
 KEEP_DAYS = {"Tageswerte": 120, "Verlauf": 8, "Läufe": 30, "Behoben": 14}
 
 
@@ -247,12 +249,20 @@ def publish(store, suite, values, status, res, started, report_url="", now=None)
         if len(r) >= 11 and str(r[10]) in gelaufen and str(r[9]) not in now_fps:
             behoben.append([r[0], r[1], r[2], r[4], r[5], r[8], stamp, r[9]])
     bef = [r for r in old if r and not ersetzt(r)]
+    behalten_fps = {str(r[9]) for r in bef if len(r) >= 10}
     for f in res.sorted_findings():
         if f.severity == "INFO":
             continue
         bef.append([suite, f.severity, f.theme, f.check, f.title, f.url, f.detail[:2000], f.todo[:300],
                     seit.get(f.fingerprint, stamp), f.fingerprint, f.modul])
     rank = {"KRITISCH": 0, "HOCH": 1, "MITTEL": 2, "NIEDRIG": 3}
+    # Problemseiten: alle betroffenen Seiten je Sammelbefund (für „alle Seiten anzeigen“ im Dashboard)
+    ps = [r for r in store.read("Problemseiten") if r and str(r[0]) in behalten_fps]
+    for f in res.findings:
+        if f.severity == "INFO" or not f.seiten:
+            continue
+        for s in f.seiten[:MAX_SEITEN_JE_BEFUND]:
+            ps.append([f.fingerprint, f.title[:200], s["name"], s["url"], s["detail"], stamp])
     bef.sort(key=lambda r: (rank.get(str(r[1]), 9), str(r[2]), str(r[4])))
 
     # Erreichbarkeit: Zeilen der in diesem Lauf geprüften Gruppen ersetzen
@@ -286,7 +296,7 @@ def publish(store, suite, values, status, res, started, report_url="", now=None)
     thema_pos = {t: i for i, t in enumerate(katalog.THEMEN)}
     pr = sorted(palt.values(), key=lambda r: (thema_pos.get(str(r[1]), 9), str(r[2]), str(r[0])))
 
-    tabs_extra = {"Prüfungen": pr}
+    tabs_extra = {"Prüfungen": pr, "Problemseiten": ps}
     if res.stats.get("referenz_rows"):
         tabs_extra["Referenz"] = [r + [stamp] for r in res.stats["referenz_rows"]]
     store.write_all({**tabs_extra, "Erreichbarkeit": er, "Status": st, "Tageswerte": tw, "Verlauf": verlauf, "Läufe": laeufe, "Befunde": bef, "Journey": jr,

@@ -247,7 +247,8 @@ def _messwerte(shop, res, bc, label, sfx, mess):
             res.add("MITTEL", "Browser", f"Seite ist am Handy breiter als das Display ({name(breit[0][0])}, +{breit[0][3]} px)",
                     shop.url(breit[0][0]), ", ".join(f"{name(m[0])} +{m[3]} px" for m in breit),
                     "Am Handy öffnen und seitlich wischen: ein Element ragt heraus (oft Tabelle, Slider oder Bild). Agentur.",
-                    theme="Kaufprozess & Usability")
+                    theme="Kaufprozess & Usability",
+                    seiten=[(name(m[0]), shop.url(m[0]), f"+{m[3]} px breiter als das Display") for m in breit])
         kl = max(m[4] for m in mess)
         res.check("U06", True if kl <= bc.get("kleine_tippflaechen_max", 15) else "hinweis",
                   " · ".join(f"{name(m[0])}: {m[4]}" for m in mess) + " Links/Buttons kleiner als 24 px")

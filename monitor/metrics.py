@@ -52,6 +52,8 @@ METRICS = {
     "ssl_tage":               ("SSL-Zertifikat gültig noch", "Tage", "Erreichbarkeit & Technik", None),
     # täglich
     "crawl_urls":             ("Gecrawlte Sitemap-URLs", "", "Erreichbarkeit & Technik", {"rule": "drop", "hoch": 20, "kritisch": 50, "min_abs": 50}),
+    "crawl_pdp_ok":           ("Produktseiten im Crawl erreichbar", "", "Erreichbarkeit & Technik", {"rule": "drop", "hoch": 5, "kritisch": 20, "min_abs": 50}),
+    "crawl_pdp_gesamt":       ("Produktseiten im Crawl geprüft", "", "Erreichbarkeit & Technik", None),
     "crawl_ok_quote":         ("Sitemap-URLs mit HTTP 200", "%", "Erreichbarkeit & Technik", {"rule": "drop", "hoch": 5, "kritisch": 20, "min_abs": 2}),
     "crawl_404":              ("Sitemap-URLs mit 404", "", "SEO", {"rule": "rise", "hoch": 100, "kritisch": 400, "min_abs": 10}),
     "crawl_5xx":              ("Serverfehler im Crawl", "", "Erreichbarkeit & Technik", {"rule": "rise", "hoch": 100, "kritisch": 400, "min_abs": 5}),

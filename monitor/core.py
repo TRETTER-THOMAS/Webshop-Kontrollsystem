@@ -41,6 +41,23 @@ CHECK_THEME = {
 }
 
 
+def _seiten(seiten) -> list:
+    out = []
+    for s in seiten or []:
+        if isinstance(s, dict):
+            d = {"name": s.get("name", ""), "url": s.get("url", ""), "detail": s.get("detail", "")}
+        elif isinstance(s, (list, tuple)):
+            s = list(s)
+            d = ({"name": "", "url": s[0], "detail": s[1] if len(s) > 1 else ""} if len(s) <= 2
+                 else {"name": s[0], "url": s[1], "detail": s[2]})
+        else:
+            d = {"name": "", "url": str(s), "detail": ""}
+        d = {k: " ".join(str(v or "").split())[:300] for k, v in d.items()}
+        if d["url"] or d["name"]:
+            out.append(d)
+    return out
+
+
 @dataclass
 class Finding:
     severity: str
@@ -51,6 +68,7 @@ class Finding:
     todo: str = ""
     theme: str = ""
     modul: str = ""
+    seiten: list = field(default_factory=list)   # alle betroffenen Seiten: [{"name", "url", "detail"}]
 
     @property
     def fingerprint(self) -> str:
@@ -78,11 +96,13 @@ class Result:
         """Einzelprüfung für den Prüfkatalog (Tab „Prüfungen“). ok: True/False/"hinweis"/None = nicht prüfbar."""
         self.checks[cid] = (ok, " ".join(str(detail).split())[:300])
 
-    def add(self, severity, check, title, url="", detail="", todo="", theme=None):
+    def add(self, severity, check, title, url="", detail="", todo="", theme=None, seiten=None):
+        """seiten: alle betroffenen Seiten eines Sammelbefunds – Liste aus URLs, (url, detail),
+        (name, url, detail) oder Dicts; landen im Tab „Problemseiten“ und sind im Dashboard aufklappbar."""
         assert severity in SEV_RANK, severity
         detail = " ".join(str(detail).split())
         theme = theme or CHECK_THEME.get(check, "Erreichbarkeit & Technik")
-        self.findings.append(Finding(severity, check, title, url, detail, todo, theme))
+        self.findings.append(Finding(severity, check, title, url, detail, todo, theme, seiten=_seiten(seiten)))
 
     def step(self, nr: str, name: str, ok, detail: str = ""):
         """Schritt der User Journey festhalten. ok: True/False, None = nicht prüfbar."""

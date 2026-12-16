@@ -216,7 +216,8 @@ def run(shop: Shop) -> Result:
         if ohne:
             res.add("MITTEL", "SEO", f"{len(ohne)} von {len(kats)} Kategorien ohne SEO-Text (unter {min_w} Wörter)",
                     ohne[0][1], "; ".join(f"{n} ({w} Wörter)" for n, _, w in ohne)[:1500],
-                    "SEO-Texte für die umsatzstärksten Kategorien schreiben (ca. 150–300 Wörter, Kategorie-Beschreibung im OXID-Backend).")
+                    "SEO-Texte für die umsatzstärksten Kategorien schreiben (ca. 150–300 Wörter, Kategorie-Beschreibung im OXID-Backend).",
+                    seiten=[(n, u, f"{w} Wörter") for n, u, w in ohne])
         res.step("20", "SEO-Texte auf Kategorieseiten", "hinweis" if ohne else True,
                  f"{len(kats) - len(ohne)} von {len(kats)} Kategorien mit Text (ab {min_w} Wörtern)")
     else:

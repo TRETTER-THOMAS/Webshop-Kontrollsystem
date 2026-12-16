@@ -168,12 +168,14 @@ def run(shop: Shop) -> Result:
                                                                    for c, hs in sorted(bsp.items()))
             res.add("MITTEL", "SEO", f"hreflang: Sprachcode mehrfach vergeben ({len(liste)} von {ok} Seiten)", liste[0][1],
                     (det + " · betroffen: " + seiten)[:1500],
-                    "Hreflang-Zuordnung korrigieren: jeder Sprachcode zeigt auf genau eine URL.")
+                    "Hreflang-Zuordnung korrigieren: jeder Sprachcode zeigt auf genau eine URL.",
+                    seiten=[(n, u, "") for n, u, _ in liste])
         else:
             fehlt = key.split(":", 1)[1]
             res.add("MITTEL", "SEO", f"hreflang fehlt für {fehlt} ({len(liste)} von {ok} Seiten)", liste[0][1],
                     ("vorhanden: " + ", ".join(liste[0][2]) + " · betroffen: " + seiten)[:1500],
-                    "Sprach-/Regionscodes im Theme korrekt ausgeben (siehe seo.hreflang_erwartet).")
+                    "Sprach-/Regionscodes im Theme korrekt ausgeben (siehe seo.hreflang_erwartet).",
+                    seiten=[(n, u, "") for n, u, _ in liste])
     res.stats["seo_seiten_geprueft"] = ok
     res.stats["seo_noindex"] = sum(1 for f in res.findings if "noindex" in f.title)
     if not sc.get("hreflang", True):
@@ -227,7 +229,7 @@ def _onpage(res: Result, seiten: list, sc: dict):
             return
         res.check(cid, "hinweis" if hinweis else False, f"{len(probleme)} von {n} Seiten: " + "; ".join(p[1] for p in probleme[:3]))
         res.add(sev, "SEO", f"{titel} ({len(probleme)} von {n} Seiten)", probleme[0][0],
-                "; ".join(p[1] for p in probleme)[:1500], todo)
+                "; ".join(p[1] for p in probleme)[:1500], todo, seiten=probleme)
 
     # Title
     titel = {}
@@ -275,7 +277,7 @@ def _onpage(res: Result, seiten: list, sc: dict):
             res.check("S09", False, "; ".join(x[1] for x in p[:3]))
             res.add("MITTEL", "SEO", f"Produktdaten für Google unvollständig ({len(p)} von {len(pdps)} Produktseiten)", p[0][0],
                     "; ".join(x[1] for x in p)[:1000],
-                    "Fehlende Angaben in den strukturierten Daten ergänzen: Voraussetzung für Preis/Verfügbarkeit im Google-Suchergebnis und fürs Merchant Center.")
+                    seiten=p, todo="Fehlende Angaben in den strukturierten Daten ergänzen: Voraussetzung für Preis/Verfügbarkeit im Google-Suchergebnis und fürs Merchant Center.")
         else:
             res.check("S09", True, f"{len(pdps)} Produktseiten: Name, Bild, Preis, Währung, Verfügbarkeit, Marke, Artikelnummer, GTIN vorhanden")
     # Alt-Texte
@@ -287,7 +289,9 @@ def _onpage(res: Result, seiten: list, sc: dict):
         res.check("S10", "hinweis", f"{ohne} von {bilder} Bildern ohne Alt-Text ({quote} %)")
         res.add("NIEDRIG", "SEO", f"{ohne} von {bilder} Bildern ohne Alt-Text ({quote} %)", schlimm[0]["url"],
                 "; ".join(f"{s['name']}: {s['noalt']} von {s['imgs']}" for s in schlimm),
-                "Alt-Texte für Produkt- und Kampagnenbilder pflegen (Bildersuche, Barrierefreiheit).")
+                "Alt-Texte für Produkt- und Kampagnenbilder pflegen (Bildersuche, Barrierefreiheit).",
+                seiten=[(s["name"], s["url"], f"{s['noalt']} von {s['imgs']} Bildern ohne Alt-Text")
+                        for s in sorted(seiten, key=lambda s: -s["noalt"]) if s["noalt"]])
     else:
         res.check("S10", True, f"{bilder - ohne} von {bilder} Bildern mit Alt-Text")
     # Social-Vorschau

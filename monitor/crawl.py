@@ -203,7 +203,9 @@ def run(shop: Shop) -> Result:
         for row in items[:cap]:
             res.add(sev, check, title_fn(row), row["url"], detail_fn(row), todo, theme)
         if len(items) > cap:
-            res.add(sev, check, f"… und {len(items) - cap} weitere (siehe crawl.csv)", "", "", todo, theme)
+            rest = items[cap:]
+            res.add(sev, check, f"… und {len(rest)} weitere: {title_fn(rest[0])}", "", "", todo, theme,
+                    seiten=[("", r["url"], " · ".join(x for x in (title_fn(r), detail_fn(r)) if x)) for r in rest])
 
     emit("sm_5xx", "HOCH", "Crawl", lambda r: f"Serverfehler/Timeout ({r['status'] or r['error'][:60]})",
          "Seite manuell aufrufen, OXID-Log (EXCEPTION_LOG) prüfen lassen, Agentur informieren.")
@@ -221,16 +223,21 @@ def run(shop: Shop) -> Result:
     if groups.get("link_redirect"):
         ex_ = "; ".join(r["url"].replace(shop.base, "") + " → " + r["location"] for r in groups["link_redirect"][:5])
         res.add("NIEDRIG", "Interne Links", f"{len(groups['link_redirect'])} interne Links über Weiterleitung", "",
-                ex_, "Links direkt auf die Ziel-URL setzen (siehe crawl.csv, Spalte gefunden_auf).")
+                ex_, "Links direkt auf die Ziel-URL setzen.",
+                seiten=[("", r["url"], f"→ {r['location']}" + (" · gefunden auf: " + ", ".join(r.get("found_on", [])) if r.get("found_on") else ""))
+                        for r in groups["link_redirect"]])
     if groups.get("blocked"):
         res.add("MITTEL", "Crawl", f"{len(groups['blocked'])} URLs vom Bot-Schutz blockiert (403/429)", "",
-                "Ergebnisse unvollständig.", "Hosting bitten, den Monitor-User-Agent freizugeben oder workers senken.")
+                "Ergebnisse unvollständig.", "Hosting bitten, den Monitor-User-Agent freizugeben oder workers senken.",
+                seiten=[("", r["url"], f"HTTP {r['status']}") for r in groups["blocked"]])
     if groups.get("sm_redirect"):
         res.add("NIEDRIG", "SEO", f"{len(groups['sm_redirect'])} Weiterleitungen in der Sitemap", "",
-                "Sitemap sollte nur finale 200-URLs enthalten.", "Sitemap-Generierung prüfen (siehe crawl.csv).")
+                "Sitemap sollte nur finale 200-URLs enthalten.", "Sitemap-Generierung prüfen: nur finale 200-URLs ausgeben.",
+                seiten=[("", r["url"], f"{r['status']} → {r.get('location') or ''}") for r in groups["sm_redirect"]])
     if groups.get("slow"):
         res.add("NIEDRIG", "Performance", f"{len(groups['slow'])} Seiten langsamer als "
-                f"{shop.th.get('slow_warn_s', 3)}s", "", "", "Cache-Trefferquote und schwere Seiten prüfen (crawl.csv).")
+                f"{shop.th.get('slow_warn_s', 3)}s", "", "", "Cache-Trefferquote und schwere Seiten prüfen.",
+                seiten=[("", r["url"], f"{r['secs']:.1f} s") for r in sorted(groups["slow"], key=lambda r: -r["secs"])])
     oos = groups.get("oos", [])
     if oos:
         res.add("INFO", "Bestand", f"{len(oos)} Produkt-URLs nicht lieferbar (OutOfStock)", "",
@@ -238,6 +245,10 @@ def run(shop: Shop) -> Result:
                 "Mit Topseller-Liste abgleichen. Dauerhaft weg? 301 statt 404, Seiten mit Rankings nicht löschen.")
 
     ok200 = sum(1 for r in rows if r["status"] == 200)
+    # Produktseiten im Crawl (OXID: Artikel-URLs enden auf .html, Kategorien auf /)
+    pdp_rows = [r for r in rows if urlparse(r["url"]).path.endswith(".html")]
+    res.stats["crawl_pdp_gesamt"] = len(pdp_rows)
+    res.stats["crawl_pdp_ok"] = sum(1 for r in pdp_rows if r["status"] is not None and r["status"] < 400)
     n_kaputt = len(groups.get("link_broken", [])) + len(groups.get("sm_404", [])) + len(groups.get("sm_5xx", []))
     res.step("26", "Links auf allen Seiten funktionieren", n_kaputt == 0,
              (f"{n_kaputt} kaputte Ziele" if n_kaputt else "keine kaputten Links")

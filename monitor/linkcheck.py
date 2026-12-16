@@ -178,11 +178,13 @@ def run(shop: Shop, pages=None, label="Startseiten") -> Result:
     if redirects:
         ex_ = "; ".join(f"„{t}“ {urlparse(u).path} → {urlparse(l).path} [auf: {on}]" for u, l, t, on in redirects[:20])
         res.add("NIEDRIG", "Links", f"{len(redirects)} Links über Weiterleitung", shop.url(pages[0]), ex_,
-                "Links direkt auf die Ziel-URL setzen (spart Ladezeit und Crawl-Budget).")
+                "Links direkt auf die Ziel-URL setzen (spart Ladezeit und Crawl-Budget).",
+                seiten=[(f"„{t}“", u, f"→ {l} · auf: {on}") for u, l, t, on in redirects])
     if variants:
         ex_ = "; ".join(f"„{t}“ {urlparse(u).path} (Canonical: {urlparse(c).path}) [auf: {on}]" for u, c, t, on in variants[:20])
         res.add("NIEDRIG", "Links", f"{len(variants)} Links auf Nebenvarianten einer URL", shop.url(pages[0]), ex_,
-                "Immer auf die kanonische URL verlinken (Schreibweise, Größe/Variante beachten).")
+                "Immer auf die kanonische URL verlinken (Schreibweise, Größe/Variante beachten).",
+                seiten=[(f"„{t}“", u, f"Canonical: {c} · auf: {on}") for u, c, t, on in variants])
 
     ext_broken = [(u, r) for u, r in ext_res.items()
                   if (r["status"] is None or r["status"] >= 400) and r["status"] not in ignore_ext]
