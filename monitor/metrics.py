@@ -42,6 +42,7 @@ METRICS = {
     "seo_seiten_geprueft":    ("SEO-Wächter: geprüfte Seiten", "", "SEO", None),
     # stündlich
     "startseite_s":           ("Antwortzeit Startseite", "s", "Performance", {"rule": "rise", "hoch": 100, "kritisch": 300, "min_abs": 1.0}),
+    "kernseiten_gesamt":      ("Wichtige Seiten geprüft", "", "Erreichbarkeit & Technik", None),
     "kernseiten_ok":          ("Kernseiten erreichbar", "", "Erreichbarkeit & Technik", {"rule": "drop", "hoch": 10, "kritisch": 30, "min_abs": 1}),
     "suche_treffer":          ("Suchtreffer (Testbegriffe)", "", "Kaufprozess & Usability", {"rule": "drop", "hoch": 30, "kritisch": 60, "min_abs": 5}),
     "kategorie_produkte":     ("Produkte in Testkategorien", "", "Sortiment & Bestand", {"rule": "drop", "hoch": 30, "kritisch": 60, "min_abs": 5}),
@@ -163,6 +164,17 @@ def sitemap_counts(shop: Shop) -> dict:
     return {"sitemap_urls": gesamt, "sitemap_artikel_urls": art, "sitemap_kategorie_urls": kat}
 
 
+# Feste Sollwerte: Der 7-Tage-Median erkennt Ausreißer, macht Dauerprobleme aber mit der Zeit „normal“.
+# Ist ein Sollwert verletzt, steht im Status „über Soll“/„unter Soll“ statt „OK“ (ohne zusätzlichen Befund,
+# die einzelnen Seiten sind schon als Befund gemeldet).
+SOLL = {"crawl_5xx": ("max", 0), "crawl_404": ("max", 0), "crawl_links_kaputt": ("max", 0), "links_kaputt": ("max", 0),
+        "seo_noindex": ("max", 0), "warenkorb_ok": ("min", 1), "checkout_ok": ("min", 1),
+        "ssl_tage": ("min", 21), "domain_tage": ("min", 30)}
+# „x von y erreichbar“: Soll ist die Zahl der geprüften Seiten. Ändert sich der Prüfumfang, wandert das Soll mit
+# (kein Fehlalarm „+150 %“, nur weil mehr Seiten geprüft werden).
+VOLL = {"kernseiten_ok": "kernseiten_gesamt", "startseiten_ok": "startseiten_gesamt", "service_ok": "service_gesamt",
+        "stores_ok": "stores_gesamt", "kategorien_ok": "kategorien_gesamt", "crawl_pdp_ok": "crawl_pdp_gesamt"}
+
 KAT_RULE = {"rule": "drop", "hoch": 30, "kritisch": 60, "min_abs": 3}
 LABELS = {}  # dynamische Bezeichnungen (Kategorien)
 
@@ -215,6 +227,11 @@ def evaluate(cfg, values: dict, daily_rows, today: date):
         if key not in values:
             continue
         v = values[key]
+        if key in VOLL and isinstance(values.get(VOLL[key]), (int, float)) and values[VOLL[key]]:
+            g = values[VOLL[key]]
+            status.append({"key": key, "label": label, "unit": unit, "theme": theme, "wert": v, "basis": g,
+                           "abw": round(100 * (v - g) / g, 1), "bewertung": "OK" if v >= g else "unter Soll"})
+            continue
         b = baseline(daily_rows, key, today, days, min_points)
         abw = None if b in (None, 0) else round(100 * (v - b) / b, 1)
         bew = "OK"
@@ -239,6 +256,12 @@ def evaluate(cfg, values: dict, daily_rows, today: date):
                                f"({_fmt(v, unit)} statt {_fmt(b, unit)})",
                                url, f"Basis: Median der Tageswerte der letzten {days} Tage. Kennzahl: {key}.",
                                TODO.get(key, TODO["kategorie_produkte"] if key.startswith("kat:") else "Report prüfen."), theme))
+        if key in SOLL and bew in ("OK", "Info", "Basis fehlt"):
+            art, soll = SOLL[key]
+            if art == "max" and v > soll:
+                bew = "über Soll"
+            elif art == "min" and v < soll:
+                bew = "unter Soll"
         status.append({"key": key, "label": label, "unit": unit, "theme": theme, "wert": v,
                        "basis": b, "abw": abw, "bewertung": bew})
     return status, alarms

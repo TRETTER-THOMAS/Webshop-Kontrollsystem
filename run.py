@@ -10,7 +10,7 @@ import argparse
 import os
 import sys
 import time
-from datetime import date
+from datetime import date, timedelta
 
 import yaml
 
@@ -44,6 +44,40 @@ def _setze(cfg: dict, pfad: str, wert):
     for t in teile[:-1]:
         d = d.setdefault(t, {})
     d[teile[-1]] = wert
+
+
+def leere_kategorien_gewichten(cfg, total, hist):
+    """Leere Kategorie = HOCH nur, wenn sie in den letzten 30 Tagen Artikel hatte („plötzlich leer“).
+    Dauerhaft leere (technische, saisonale) Kategorien → NIEDRIG mit Hinweis. categories.leer_ok: bewusst leer → kein Befund."""
+    cc = cfg.get("categories") or {}
+    base = (cfg.get("shop") or {}).get("base_url", "").rstrip("/")
+    ok_ = {base + str(p_) for p_ in (cc.get("leer_ok") or [])}
+    grenze = (date.today() - timedelta(days=30)).isoformat()
+    hatte = {}
+    for d, k, v in hist:
+        if str(k).startswith("kat:") and str(d) >= grenze:
+            try:
+                hatte[str(k)[4:]] = max(hatte.get(str(k)[4:], 0), float(str(v).replace(",", ".")))
+            except ValueError:
+                pass
+    tage = len({str(d) for d, k, _ in hist if str(d) >= grenze})
+    bleibt = []
+    for f in total.findings:
+        if f.check == "Kategorie" and f.title.endswith("zeigt keine Produkte"):
+            if f.url in ok_:
+                continue
+            pfad = f.url[len(base):] if f.url.startswith(base) else f.url
+            vorher = hatte.get(pfad, 0)
+            if vorher > 0:
+                f.detail = f"Plötzlich leer: in den letzten 30 Tagen bis zu {int(vorher)} Artikel."
+            else:
+                f.severity = "NIEDRIG"
+                f.detail = (f"Dauerhaft leer (seit Beginn der Aufzeichnung, {tage} Tag(e), nie Artikel)." if tage < 30
+                            else "Dauerhaft leer (in den letzten 30 Tagen nie Artikel).")
+                f.todo = ("Kategorie deaktivieren, aus Menü/Sitemap nehmen oder befüllen. Bewusst leer (Technik, Saison)? "
+                          "In der Config unter categories.leer_ok eintragen.")
+        bleibt.append(f)
+    total.findings[:] = bleibt
 
 
 def main():
@@ -139,6 +173,13 @@ def main():
     status, alarms = metrics.evaluate(cfg, values, hist, date.today())
     for alarm in alarms:
         total.add(*alarm)
+        # Kennzahl-Befunde darf nur ein Lauf schließen, der diese Kennzahl auch gemessen hat
+        # (sonst „behebt“ der stündliche Lauf die toten Links aus dem Nachtlauf)
+        k_ = (alarm[4].split("Kennzahl: ")[-1].rstrip(".") if "Kennzahl: " in alarm[4] else "")
+        if k_:
+            total.findings[-1].modul = "metrics:" + k_
+    gelaufen |= {"metrics:" + k_ for k_ in values}
+    leere_kategorien_gewichten(cfg, total, hist)
     for f in total.findings:
         f.modul = f.modul or ("smoke" if not modules else "metrics")
     if shop.gesperrt:

@@ -12,7 +12,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin, urlparse
 
-from .core import Result, Shop, soup
+from .core import Result, Shop, soup, ist_soft404
 
 CANON_RE = re.compile(r'<link\b(?=[^>]*\brel=["\']canonical["\'])[^>]*\bhref=["\']([^"\']+)["\']', re.I)
 # OXID: Konto, Warenkorb, Merkzettel & Co. (per robots.txt gesperrt, leiten ohne Login um) und Funktions-URLs
@@ -162,10 +162,13 @@ def run(shop: Shop, pages=None, label="Startseiten") -> Result:
     for u, r in int_res.items():
         text, on, on_home = where(u)
         st = r["status"]
-        broken = st is None or st >= 500 or st in (404, 410) or \
+        soft = bool(st and 300 <= st < 400 and ist_soft404(r.get("location", ""), u))
+        broken = st is None or st >= 500 or st in (404, 410) or soft or \
             (st and 300 <= st < 400 and (r.get("final_status") is None or r.get("final_status", 200) >= 400))
         if broken:
-            code = st if st and not (300 <= st < 400) else f"{st} → {r.get('final_status')}"
+            code = st if st and not (300 <= st < 400) else (
+                f"leitet auf {urlparse(r.get('location', '')).path or '/'} um – Seite gibt es nicht mehr" if soft
+                else f"{st} → {r.get('final_status')}")
             res.add("HOCH" if on_home else "MITTEL", "Links",
                     f"Kaputter Link „{text}“ ({code or r.get('error')})", u,
                     f"gefunden auf: {on}",

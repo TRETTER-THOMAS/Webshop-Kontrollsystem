@@ -41,6 +41,20 @@ CHECK_THEME = {
 }
 
 
+def ist_soft404(location: str, von: str = "") -> bool:
+    """OXID leitet nicht (mehr) vorhandene Seiten gern um statt 404 zu liefern: auf die Startseite, auf
+    index.php?cl=manufacturerlist…&softredirect=1 (unbekannte Marke) oder die Bereichsseite mit ?redirected=1
+    (deaktivierte Kategorie). Für Kunden ist das ein toter Link."""
+    if not location:
+        return False
+    if von and (urlparse(von).path or "/") in ("/", "/index.php"):
+        return False   # Startseiten-Varianten (/index.php, /?x=…) dürfen auf / umleiten
+    u = urlparse(location)
+    q = (u.query or "").lower()
+    return ("softredirect" in q or "redirected=1" in q or u.path in ("", "/", "/index.php")
+            or (u.path.rstrip("/") == "/marken" and not q))
+
+
 def _seiten(seiten) -> list:
     out = []
     for s in seiten or []:

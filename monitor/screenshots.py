@@ -72,6 +72,18 @@ def capture(shop, store, max_bilder: int = 12):
             continue
         seite = str(r[6]).split(":", 1)[1].split(",")[0].split(" · ")[0].strip()
         ziele.append((str(r[9]), str(r[5]), seite))
+    # Sammelbefunde „N tote interne Links“: Fundstellen stehen im Tab Problemseiten (Detail „toter Link → /ziel (…)“)
+    stufe = {str(r[9]): str(r[1]) for r in befunde if len(r) >= 10}
+    try:
+        seiten = store.read("Problemseiten")
+    except Exception:  # noqa: BLE001
+        seiten = []
+    for r in seiten:
+        if len(r) < 5 or not str(r[4]).startswith("toter Link → ") or stufe.get(str(r[0])) not in ("KRITISCH", "HOCH", "MITTEL"):
+            continue
+        ziel = str(r[4])[len("toter Link → "):].rsplit(" (", 1)[0].strip()
+        quelle = urlparse(str(r[3])).path or "/"
+        ziele.append((str(r[0]), shop.url(ziel), quelle))
     ziele = ziele[:max_bilder]
     rows = []
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

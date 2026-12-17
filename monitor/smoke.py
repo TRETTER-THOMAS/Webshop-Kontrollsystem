@@ -75,6 +75,7 @@ def run(shop: Shop) -> Result:
         res.ok("Erreichbarkeit & Technik", f"{p['name']} erreichbar ({secs:.1f}s)")
         ok_pages += 1
     res.stats["key_pages"] = len(pages)
+    res.stats["kernseiten_gesamt"] = len(pages)
     res.stats["kernseiten_ok"] = ok_pages
 
     # --- Rechtsseiten ---------------------------------------------------

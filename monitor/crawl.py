@@ -13,9 +13,9 @@ import re
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 
-from .core import Result, Shop, abs_links, meta_robots, microdata_offer, soup
+from .core import Result, Shop, abs_links, ist_soft404, meta_robots, microdata_offer, soup
 
 LOC_RE = re.compile(r"<loc>\s*(.*?)\s*</loc>", re.S)
 SKIP_EXT = (".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".svg", ".pdf", ".zip", ".css", ".js", ".ico")
@@ -177,7 +177,7 @@ def run(shop: Shop) -> Result:
         elif s in (404, 410):
             groups["sm_404"].append(row)
         elif 300 <= s < 400:
-            groups["sm_redirect"].append(row)
+            groups["sm_soft" if ist_soft404(urljoin(row["url"], row["location"]), row["url"]) else "sm_redirect"].append(row)
         elif s in (403, 429):
             groups["blocked"].append(row)
         elif s == 200:
@@ -192,40 +192,69 @@ def run(shop: Shop) -> Result:
         row["found_on"] = sorted(link_sources[row["url"]])[:3]
         if s is None or s >= 500 or s in (404, 410):
             groups["link_broken"].append(row)
+        elif 300 <= s < 400 and ist_soft404(urljoin(row["url"], row["location"]), row["url"]):
+            row["soft"] = "leitet auf " + (urlparse(urljoin(row["url"], row["location"])).path or "/") + " um"
+            groups["link_broken"].append(row)
         elif 300 <= s < 400:
             groups["link_redirect"].append(row)
     # Sitemap-URLs mit Fehler: zeigen, wo sie intern verlinkt sind
     for row in groups.get("sm_404", []) + groups.get("sm_5xx", []):
         row["found_on"] = sorted(link_sources.get(row["url"], []))[:3]
 
-    def emit(key, sev, check, title_fn, todo, detail_fn=lambda r: "", theme=None):
+    def kurz(u):
+        return str(u).replace(shop.base, "") or "/"
+
+    def emit(key, sev, check, titel_eins, titel_viele, todo, detail_fn=lambda r: "", theme=None, seite_fn=None):
+        """Eine Ursache = ein Befund: bei einer Seite der Einzelbefund, sonst ein Sammelbefund mit allen Seiten
+        (im Dashboard aufklappbar). Sammelbefunde ohne URL, damit der Fingerprint stabil bleibt."""
         items = groups.get(key, [])
-        for row in items[:cap]:
-            res.add(sev, check, title_fn(row), row["url"], detail_fn(row), todo, theme)
-        if len(items) > cap:
-            rest = items[cap:]
-            res.add(sev, check, f"… und {len(rest)} weitere: {title_fn(rest[0])}", "", "", todo, theme,
-                    seiten=[("", r["url"], " · ".join(x for x in (title_fn(r), detail_fn(r)) if x)) for r in rest])
+        if not items:
+            return
+        if len(items) == 1:
+            r = items[0]
+            res.add(sev, check, titel_eins(r), r["url"], detail_fn(r), todo, theme)
+            return
+        seiten = [seite_fn(r) if seite_fn else ("", r["url"], detail_fn(r)) for r in items]
+        res.add(sev, check, titel_viele(len(items)), "",
+                "Beispiele: " + ", ".join(kurz(r["url"]) for r in items[:5]), todo, theme, seiten=seiten)
+
+    def quelle(r):
+        q = r.get("found_on") or []
+        return q[0] if q else ""
 
     emit("sm_5xx", "HOCH", "Crawl", lambda r: f"Serverfehler/Timeout ({r['status'] or r['error'][:60]})",
-         "Seite manuell aufrufen, OXID-Log (EXCEPTION_LOG) prüfen lassen, Agentur informieren.")
+         lambda n: f"{n} Seiten mit Serverfehler/Timeout im Crawl",
+         "Seite manuell aufrufen, OXID-Log (EXCEPTION_LOG) prüfen lassen, Agentur informieren.",
+         lambda r: f"{r['status'] or r['error'][:60]}")
     n404 = len(groups.get("sm_404", []))
+    alle_kat = all(not urlparse(r["url"]).path.endswith(".html") for r in groups.get("sm_404", []))
     emit("sm_404", "HOCH" if n404 >= shop.th.get("sitemap_404_high", 10) else "MITTEL", "Crawl",
          lambda r: f"URL aus Sitemap liefert {r['status']}",
-         "Produkt gelöscht? 301 auf Nachfolger/Kategorie einrichten und aus Sitemap entfernen.",
-         lambda r: ("intern verlinkt auf: " + ", ".join(r.get("found_on", []))) if r.get("found_on") else "",
+         lambda n: f"{n} URLs aus der Sitemap liefern 404",
+         ("Kategorie gelöscht/umbenannt? 301 auf passende Kategorie einrichten und aus der Sitemap entfernen." if alle_kat else
+          "Produkt/Kategorie gelöscht? 301 auf Nachfolger bzw. passende Kategorie einrichten und aus der Sitemap entfernen."),
+         lambda r: ("intern verlinkt auf: " + ", ".join(kurz(x) for x in r.get("found_on", []))) if r.get("found_on") else f"HTTP {r['status']}",
          theme="SEO")
-    emit("link_broken", "MITTEL", "Interne Links", lambda r: f"Kaputter interner Link ({r['status'] or 'Timeout'})",
-         "Link auf der Quellseite korrigieren oder 301 einrichten.",
-         lambda r: "gefunden auf: " + ", ".join(r.get("found_on", [])))
+    emit("link_broken", "MITTEL", "Interne Links",
+         lambda r: f"Toter Link auf {kurz(quelle(r))} → {kurz(r['url'])} ({r.get('soft') or r['status'] or 'Timeout'})",
+         lambda n: f"{n} tote interne Links",
+         "Link auf der Quellseite (VCMS-Inhalt, Menü, Teaser) korrigieren oder 301 für das alte Ziel einrichten.",
+         lambda r: "gefunden auf: " + ", ".join(r.get("found_on", [])),
+         seite_fn=lambda r: ("Quelle: " + ", ".join(kurz(x) for x in r.get("found_on", [])), quelle(r) or r["url"],
+                             f"toter Link → {kurz(r['url'])} ({r.get('soft') or r['status'] or 'Timeout'})"))
     emit("sm_noindex", "MITTEL", "SEO", lambda r: "URL in Sitemap, aber noindex",
+         lambda n: f"{n} URLs in der Sitemap stehen auf noindex",
          "Widerspruch auflösen: entweder indexierbar machen oder aus Sitemap nehmen.")
+    emit("sm_soft", "MITTEL", "SEO", lambda r: "URL aus Sitemap leitet auf Start-/Übersichtsseite (Seite gibt es nicht mehr)",
+         lambda n: f"{n} URLs aus der Sitemap leiten auf Start-/Übersichtsseite (Seite gibt es nicht mehr)",
+         "Deaktivierte Kategorien/Marken aus der Sitemap nehmen und 301 auf eine passende Seite einrichten.",
+         lambda r: f"→ {kurz(r.get('location', ''))}", theme="SEO")
     if groups.get("link_redirect"):
-        ex_ = "; ".join(r["url"].replace(shop.base, "") + " → " + r["location"] for r in groups["link_redirect"][:5])
+        ex_ = "; ".join(kurz(r["url"]) + " → " + kurz(r["location"]) for r in groups["link_redirect"][:5])
         res.add("NIEDRIG", "Interne Links", f"{len(groups['link_redirect'])} interne Links über Weiterleitung", "",
                 ex_, "Links direkt auf die Ziel-URL setzen.",
-                seiten=[("", r["url"], f"→ {r['location']}" + (" · gefunden auf: " + ", ".join(r.get("found_on", [])) if r.get("found_on") else ""))
-                        for r in groups["link_redirect"]])
+                seiten=[("Quelle: " + ", ".join(kurz(x) for x in r.get("found_on", [])), quelle(r) or r["url"],
+                         f"{kurz(r['url'])} → {kurz(r['location'])}") for r in groups["link_redirect"]])
     if groups.get("blocked"):
         res.add("MITTEL", "Crawl", f"{len(groups['blocked'])} URLs vom Bot-Schutz blockiert (403/429)", "",
                 "Ergebnisse unvollständig.", "Hosting bitten, den Monitor-User-Agent freizugeben oder workers senken.",

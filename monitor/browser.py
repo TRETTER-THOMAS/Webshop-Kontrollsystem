@@ -338,6 +338,11 @@ def _consent_test(browser, shop, res, bc):
                         "(Consent Mode „erweitert“). Verbreitet, rechtlich aber umstritten. Entscheidung dokumentieren oder auf „einfach“ umstellen.")
             else:
                 res.check(cid, False, det)
+                vorher = next((f for f in res.findings if f.title == "Tracking lädt vor der Cookie-Einwilligung"
+                               and f.detail == det), None)
+                if cid == "R06" and vorher is not None:   # gleiche Ursache: ein Befund statt zwei
+                    vorher.title = "Tracking lädt vor der Cookie-Einwilligung und auch nach „Ablehnen“"
+                    return
                 res.add("HOCH", "Recht", f"Tracking lädt {wann}", url, det,
                         "Mit Agentur/Datenschutz klären: Dienste in Usercentrics bzw. im Tag Manager erst nach Zustimmung "
                         "laden (TDDDG/DSGVO, Abmahnrisiko).")
