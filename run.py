@@ -48,8 +48,8 @@ def _setze(cfg: dict, pfad: str, wert):
 
 def leere_kategorien_gewichten(cfg, total, hist):
     """Leere Kategorie = HOCH nur, wenn sie in den letzten 30 Tagen Artikel hatte („plötzlich leer“).
-    Dauerhaft leere (technische, saisonale) Kategorien → NIEDRIG mit Hinweis. categories.leer_ok: bewusst leer → kein Befund."""
-    cc = cfg.get("categories") or {}
+    Dauerhaft leere (technische, saisonale) Kategorien → NIEDRIG mit Hinweis. kategorien.leer_ok: bewusst leer → kein Befund."""
+    cc = cfg.get("kategorien") or {}
     base = (cfg.get("shop") or {}).get("base_url", "").rstrip("/")
     ok_ = {base + str(p_) for p_ in (cc.get("leer_ok") or [])}
     grenze = (date.today() - timedelta(days=30)).isoformat()
@@ -75,7 +75,7 @@ def leere_kategorien_gewichten(cfg, total, hist):
                 f.detail = (f"Dauerhaft leer (seit Beginn der Aufzeichnung, {tage} Tag(e), nie Artikel)." if tage < 30
                             else "Dauerhaft leer (in den letzten 30 Tagen nie Artikel).")
                 f.todo = ("Kategorie deaktivieren, aus Menü/Sitemap nehmen oder befüllen. Bewusst leer (Technik, Saison)? "
-                          "In der Config unter categories.leer_ok eintragen.")
+                          "In der Config unter kategorien.leer_ok eintragen.")
         bleibt.append(f)
     total.findings[:] = bleibt
 

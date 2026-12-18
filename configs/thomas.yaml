@@ -155,6 +155,7 @@ technik:
 
 # --- Artikel je Kategorie -------------------------------------------------
 kategorien:
+  leer_ok: []                        # bewusst leere Kategorien (Technik/Saison), z. B. ["/schuhe/"] → kein Befund
   alle_x_stunden: 1                  # läuft im Nachtlauf, dort jedes Mal
   max_seiten: 15
   max: 800                           # alle Kategorien aus Menü + Kategorie-Sitemap + immer
